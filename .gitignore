@@ -1,0 +1,11 @@
+# Local session handoff notes
+SESSIONS.md
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
