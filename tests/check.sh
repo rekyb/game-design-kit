@@ -91,6 +91,20 @@ if [ "$last" -ge 9 ]; then
   for s in "What it is" "Install" "Commands" "Config reference" "Frameworks"; do
     check "T9 README has '$s'" grep -q "^## $s" README.md
   done
+  # Final review fixes
+  check "F1 method: switched-off add-ons are never mentioned" grep -q "Never mention an add-on's frameworks unless" references/method.md
+  check "F2 smoke: asserts on tool calls" grep -q "stream-json" tests/smoke.md
+  check "F2 smoke: has an approved-write run" grep -q "Approved write" tests/smoke.md
+  check "F3 method: missing main_doc handled" grep -q "If \`main_doc\` does not exist" references/method.md
+  check "F3 init: offers a main_doc skeleton" grep -q "skeleton" skills/design-init/SKILL.md
+  for f in research.md core-loop.md prototypes/ scope.md handoff.md; do
+    check "F4 status: conversation stages save to $f" grep -q "$f" skills/design-status/SKILL.md
+  done
+  check "F5 method: status values stay English" grep -q "status values" references/method.md
+  for n in concept pillars spec playtest; do
+    check "F6 $n: new_page_rule only for a new file" grep -q "only if the file is new" skills/design-$n/SKILL.md
+  done
+  check "F7 init: design_dir ends with /" grep -q "ends with \`/\`" skills/design-init/SKILL.md
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

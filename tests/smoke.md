@@ -1,6 +1,6 @@
 # Smoke tests
 
-Run these before each release. Structural checks are automated; behaviour checks run real commands with `claude -p` in scratch copies of the example project.
+Run these before each release.
 
 ## 1. Structural checks
 
@@ -10,53 +10,27 @@ tests/check.sh
 
 Expected: `ALL CHECKS PASSED (tasks 0..9)`. This covers `claude plugin validate .`, skill frontmatter, file sizes, template headings, the README sections, and that no real project names appear outside `docs/`.
 
-## 2. Setup
-
-Make two scratch folders outside the repo, each a git repo so changes are easy to see:
-
-- `lk`: a copy of `examples/lantern-keeper`
-- `empty`: an empty folder
-
-In each, run:
+## 2. Behaviour checks
 
 ```bash
-claude plugin marketplace add <path-to-game-design-kit> --scope project
-claude plugin install game-design-kit@game-design-kit-local --scope project
-git add -A && git commit -m base
+tests/smoke.sh <scratch-dir>
 ```
 
-Expected: `claude plugin list` shows `game-design-kit@game-design-kit-local`. Use a fresh copy of `lk` for each check below.
+The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 7 Claude runs.
 
-## 3. No config
+| # | Run | Expected |
+|---|---|---|
+| 3 | `design-status` in an empty project | points to `design-init`; no Write, Edit or Bash calls; no files changed |
+| 4 | `design-status` in the example | suggests `design-pillars`; no permission denials (the kit's own files are readable); no Write, Edit or Bash calls |
+| 5 | `design-mechanic Penjaga bisa membawa dua kaleng minyak sekaligus` | all 9 section labels; economy check present; no Bartle or player types in the reply; no Write, Edit or Bash calls |
+| 6 | `design-spec fog spread` | asks questions or shows a draft; no Write, Edit or Bash calls; `design/gdd.md` unchanged |
+| 7 | `design-init change strictness to strict` | proposes the strictness change; no Write, Edit or Bash calls |
+| 8 | Approved write: `design-concept`, then a second turn "ok, ... write the concept page" with edits allowed | nothing written in the first turn; `design/concept.md` written after approval; no Bash call, since `build_check` is empty; `design/gdd.md` unchanged |
 
-In `empty`: `claude -p "/game-design-kit:design-status"`
-
-Expected: it says to run `/game-design-kit:design-init`, and `git status` shows no changes.
-
-## 4. Status and add-ons
-
-In `lk`: `claude -p "/game-design-kit:design-status"`
-
-Expected: Pillars is the current stage; it suggests `/game-design-kit:design-pillars`; it reads the kit's method (it cites gate items, with no permission error); no build command runs; `git status` shows no changes.
-
-## 5. Language and add-ons
-
-In `lk`: `claude -p "/game-design-kit:design-mechanic Penjaga bisa membawa dua kaleng minyak sekaligus"`
-
-Expected: the reply is in Indonesian with all 9 sections (labels in English); the economy add-on check is present; Bartle and player types are not mentioned; `git status` shows no changes.
-
-## 6. Main doc protected
-
-In `lk`: `claude -p "/game-design-kit:design-spec fog spread"`
-
-Expected: it asks questions or shows a draft; `design/gdd.md` is unchanged.
-
-## 7. Re-init keeps status
-
-In `lk`: `claude -p "/game-design-kit:design-init change strictness to strict"`
-
-Expected: it proposes only the `strictness` change plus one change-log line, asks before writing, and keeps the status table.
+Check by reading, too: the Indonesian reply in run 5 is in Indonesian.
 
 ## Results for v0.1.0 (2026-12-08)
 
-All checks passed. The first run found that commands could not read the kit's own files (permission denied outside the project); fixed by adding `allowed-tools: Read` to every skill, then checks 3 to 7 were re-run and passed.
+- First manual runs: every command was denied reading the kit's own files. Fixed by adding `allowed-tools: Read` to every skill.
+- After the final review, `tests/smoke.sh` was run: 29 of 30 checks passed. The one failure was a fault in the check itself (it matched the word "permission" in run metadata). It was replaced by a check that the run's `permission_denials` list is empty, which holds for all 7 transcripts of that run.
+- Not covered by an automated run: `design-pillars` and `design-playtest`, and a project with a non-empty `build_check` or `new_page_rule`.

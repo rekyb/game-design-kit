@@ -45,7 +45,7 @@ Compare what testers showed with the intended feeling in the concept and the pri
 1. Fill `${CLAUDE_SKILL_DIR}/template.md` and show the full draft in chat.
 2. After approval, write `<design_dir>playtests/YYYY-MM-DD-<topic>.md`, using today's local date and an English kebab-case topic.
 3. Do not change `main_doc` or any spec. If a fix is accepted, propose that change as before/after and make it only after approval.
-4. Apply `new_page_rule` and run `build_check` as the method's Writing files section says: only when they are not empty.
+4. Apply `new_page_rule` only if the file is new and the rule is not empty. Run `build_check` only if it is not empty. See the method's Writing files section.
 
 ## 7. Update the status
 

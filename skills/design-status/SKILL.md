@@ -44,9 +44,11 @@ Keep the report to 15 lines or fewer:
    - Prototype ideas, single mechanics → `/game-design-kit:design-mechanic`
    - Playtest → `/game-design-kit:design-playtest`
    - Specs → `/game-design-kit:design-spec`
-   - Research, Core loop, Scope or Handoff → "conversation": there is no command for these stages yet. Give 2–3 guiding questions for that stage, drawn from its question and gate.
+   - Research, Core loop, Prototype results, Scope or Handoff → "conversation": there is no command for these stages yet. Give 2–3 guiding questions for that stage, drawn from its question and gate.
 
-Do not run `build_check` and do not edit any page: this command only reads and reports.
+When a conversation stage has been worked through, offer to save its deliverable so the gate can be checked later: Research → `<design_dir>research.md`, Core loop → `<design_dir>core-loop.md`, Prototype → `<design_dir>prototypes/YYYY-MM-DD-<topic>.md`, Scope → `<design_dir>scope.md`, Handoff → `<design_dir>handoff.md`. Show the draft and write it only after approval, following the method's Writing files section. This is the one case where this command writes a page.
+
+Otherwise this command only reads and reports: do not run `build_check` and do not edit any page.
 
 ## 5. Update the status table
 

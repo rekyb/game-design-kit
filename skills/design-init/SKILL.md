@@ -28,7 +28,7 @@ If `.claude/game-design.md` exists in the project root:
 
 Search the project for Markdown files that look like design documents (names or headings mentioning GDD, game design, design, concept, pillars, mechanics). Propose:
 
-- `design_dir`: the folder where they live (default `design/`).
+- `design_dir`: the folder where they live (default `design/`). Make sure the value ends with `/`, adding it if the user leaves it out.
 - `main_doc`: the main design document (default `<design_dir>gdd.md`, which is created only if the user agrees).
 
 ## 4. Ask about the game
@@ -61,7 +61,9 @@ Check the existing design docs against each stage's gate in the method's Stages 
 
 ## 7. Write the config
 
-Build `.claude/game-design.md` from `${CLAUDE_SKILL_DIR}/config-template.md`, with the answers, `kit_version: 0.1.0`, the status table, and a change-log line with today's date. Show the whole file and write it only after approval. Write nothing else in this step.
+Build `.claude/game-design.md` from `${CLAUDE_SKILL_DIR}/config-template.md`, with the answers, `kit_version: 0.1.0`, the status table, and a change-log line with today's date. Put the game name in double quotes. Show the whole file and write it only after approval.
+
+If `main_doc` does not exist yet, offer to create a skeleton for it: a title and empty `## Concept`, `## Pillars`, `## Core loop` and `## Open questions` sections. Show it first and write it only after a yes. If the user says no, leave `main_doc` as a path that later commands treat as empty.
 
 ## 8. Offer the design/code boundary
 

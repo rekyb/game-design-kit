@@ -52,7 +52,7 @@ Ask what the game deliberately is not. Offer 2–3 candidates drawn from the con
 1. Fill `${CLAUDE_SKILL_DIR}/template.md` and show the full draft in chat.
 2. After approval, write `<design_dir>pillars.md`. If it exists, show before/after first.
 3. Any change to `main_doc` (for example, replacing draft pillars there) is shown as before/after and made only after approval.
-4. Apply `new_page_rule` and run `build_check` as the method's Writing files section says: only when they are not empty.
+4. Apply `new_page_rule` only if the file is new and the rule is not empty. Run `build_check` only if it is not empty. See the method's Writing files section.
 
 ## 8. Update the status
 

@@ -8,6 +8,7 @@ The shared rules every game-design-kit command follows. Commands refer to the se
 - A decision is never made by editing a document. Propose it, get a yes, then write it down.
 - Explain in plain words. The user may be learning game design: name a framework only when it helps, and say in one line what it means.
 - Prefer short replies. Long material goes into a document the user approves, not into chat.
+- Never mention an add-on's frameworks unless that add-on is in the config's `addons` (for example, no player types in a game without `multiplayer`). This holds even when you know the framework without reading its file.
 
 ## Working loop
 
@@ -115,12 +116,15 @@ The config's `strictness` sets how much process each command applies:
 
 - Reply, and write documents, in the language the user writes in.
 - Command names, file names, config keys and template headings stay in English, so files stay consistent across languages. Text under the headings is in the user's language.
+- These values are also looked up by name and stay in English: the stage names and status values in `.claude/game-design.md` (Not started, Partial, Mostly done, Done, Ahead of stages), the decision and evidence labels, P1–P3, and a spec's Status values (Draft, Prototyped, Playtested, Ready for dev). You may add a translation in brackets after them.
+- When a command has no text from the user to go by, use the language of the existing design documents.
 - If the user switches language, follow the switch.
 
 ## Writing files
 
-- Paths a command writes are relative to the config's `design_dir`. File names are English kebab-case.
-- After writing a new page:
+- Paths a command writes are relative to the config's `design_dir`, which ends with `/`. File names are English kebab-case.
+- If `main_doc` does not exist, say so once and treat it as empty. Creating it needs approval like any new page.
+- After writing a page that did not exist before (not after rewriting an existing one):
   - apply `new_page_rule` only if it is not empty;
   - run `build_check` only if it is not empty, and report its result. If both are empty, do neither.
 - `main_doc` is protected. Any change to it is shown as before/after and written only after the user approves.

@@ -45,7 +45,7 @@ Fill `${CLAUDE_SKILL_DIR}/template.md` section by section. Ask for what is missi
 1. Show the full draft in chat.
 2. After approval, write `<design_dir>specs/<feature>.md`, with `<feature>` in English kebab-case. If it exists, show before/after first.
 3. Any change the spec implies for `main_doc` is proposed separately as before/after, and made only after approval. Never edit `main_doc` as a side effect.
-4. Apply `new_page_rule` and run `build_check` as the method's Writing files section says: only when they are not empty.
+4. Apply `new_page_rule` only if the file is new and the rule is not empty. Run `build_check` only if it is not empty. See the method's Writing files section.
 
 ## 6. Report the ready-for-dev gate
 

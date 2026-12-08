@@ -46,7 +46,7 @@ Check the 3 Concept gate items from the method's Stages section. List any that f
 1. Show the full draft in chat.
 2. After approval, write `<design_dir>concept.md`. If the file exists, show before/after first.
 3. If the concept should also appear in `main_doc`, propose that change as before/after; `main_doc` is changed only after approval.
-4. Apply `new_page_rule` and run `build_check` as the method's Writing files section says: only when they are not empty.
+4. Apply `new_page_rule` only if the file is new and the rule is not empty. Run `build_check` only if it is not empty. See the method's Writing files section.
 
 ## 6. Update the status
 

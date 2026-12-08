@@ -80,5 +80,5 @@ Add-ons, switched on per project:
 ## Development
 
 - `tests/check.sh` runs the structural checks.
-- `tests/smoke.md` lists the behaviour checks to run before a release.
+- `tests/smoke.sh <scratch-dir>` runs the behaviour checks with real Claude runs; `tests/smoke.md` explains them.
 - `docs/plans/` holds the implementation plan.
