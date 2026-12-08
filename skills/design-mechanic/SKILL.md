@@ -3,6 +3,7 @@ name: design-mechanic
 description: "Analyze one mechanic idea through MDA, the core checks, enabled add-ons and the pillars, and give a verdict."
 argument-hint: "<mechanic idea in a sentence>"
 disable-model-invocation: true
+allowed-tools: Read
 ---
 
 # Analyze a mechanic

@@ -3,6 +3,7 @@ name: design-init
 description: "Set up a project for game-design-kit: where design docs live, which add-ons apply, strictness."
 argument-hint: "[optional: game name]"
 disable-model-invocation: true
+allowed-tools: Read
 ---
 
 # Set up game-design-kit for this project

@@ -13,12 +13,13 @@ le()   { local name=$1 got=$2 max=$3; if [ -n "$got" ] && [ "$got" -le "$max" ];
 heads() { [ -f "$1" ] && grep -c "^## " "$1" || echo 0; }
 lines() { [ -f "$1" ] && wc -l < "$1" | tr -d ' ' || echo ""; }
 
-skill_ok() { # frontmatter has exactly the 4 required keys
+skill_ok() { # frontmatter has exactly the 4 required keys plus allowed-tools: Read
   local f=$1
   [ -f "$f" ] || return 1
   local fm; fm=$(awk 'NR==1&&/^---$/{on=1;next} on&&/^---$/{exit} on' "$f")
   local keys; keys=$(printf '%s\n' "$fm" | grep -oE '^[a-z-]+:' | sort | tr '\n' ' ')
-  [ "$keys" = "argument-hint: description: disable-model-invocation: name: " ] || return 1
+  [ "$keys" = "allowed-tools: argument-hint: description: disable-model-invocation: name: " ] || return 1
+  printf '%s\n' "$fm" | grep -qx 'allowed-tools: Read' || return 1
   printf '%s\n' "$fm" | grep -qx 'disable-model-invocation: true'
 }
 reads_method() { grep -q 'CLAUDE_PLUGIN_ROOT}/references/method.md' "$1" && grep -q '.claude/game-design.md' "$1" && grep -q 'design-init' "$1"; }
@@ -46,7 +47,7 @@ fi
 
 skill_checks() { # task name
   local t=$1 n=$2 f=skills/$2/SKILL.md
-  check "$t $n frontmatter has the 4 keys" skill_ok "$f"
+  check "$t $n frontmatter keys" skill_ok "$f"
   le "$t $n SKILL.md <= 120 lines" "$(lines $f)" 120
   if [ "$n" != design-init ]; then check "$t $n reads method.md and config" reads_method "$f"; fi
 }
@@ -85,7 +86,7 @@ if [ "$last" -ge 8 ]; then
 fi
 if [ "$last" -ge 9 ]; then
   check "T9 tests/smoke.md exists" test -f tests/smoke.md
-  check "T9 no real project names" bash -c '! grep -rqi "siren" --exclude-dir=docs --exclude-dir=.git --exclude-dir=.superpowers --exclude=SESSIONS.md .'
+  check "T9 no real project names" bash -c '! grep -rqi "sire""n" --exclude-dir=docs --exclude-dir=.git --exclude-dir=.superpowers --exclude=SESSIONS.md .'
   check "T9 CHANGELOG has 0.1.0" grep -q "0.1.0" CHANGELOG.md
   for s in "What it is" "Install" "Commands" "Config reference" "Frameworks"; do
     check "T9 README has '$s'" grep -q "^## $s" README.md

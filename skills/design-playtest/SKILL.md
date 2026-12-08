@@ -3,6 +3,7 @@ name: design-playtest
 description: "Turn raw playtest notes into a report: observed versus said, ranked issues traced through MDA, and single-change fixes."
 argument-hint: "<raw notes or a file path>"
 disable-model-invocation: true
+allowed-tools: Read
 ---
 
 # Write up a playtest (stage 6)

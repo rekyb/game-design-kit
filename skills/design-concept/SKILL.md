@@ -3,6 +3,7 @@ name: design-concept
 description: "Write the game's concept statement: hook, player, who it is not for, and the intended feeling."
 argument-hint: "[optional: one-line idea]"
 disable-model-invocation: true
+allowed-tools: Read
 ---
 
 # Design the concept (stage 1)
