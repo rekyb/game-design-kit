@@ -1,0 +1,71 @@
+---
+name: design-init
+description: "Set up a project for game-design-kit: where design docs live, which add-ons apply, strictness."
+argument-hint: "[optional: game name]"
+disable-model-invocation: true
+---
+
+# Set up game-design-kit for this project
+
+Argument (may be empty): $ARGUMENTS
+
+## 1. Read the method
+
+Read `${CLAUDE_PLUGIN_ROOT}/references/method.md`. Follow its Working loop, Language and Writing files sections throughout. Reply in the user's language.
+
+## 2. If the project is already set up
+
+If `.claude/game-design.md` exists in the project root:
+
+1. Show the current settings from its frontmatter as a short list.
+2. Ask what to change. If the argument already says what to change, use it.
+3. Show the frontmatter before/after and write it only after approval.
+4. Change **only the frontmatter**. Keep the `# Design status` table and the `# Change log` exactly as they are, and add one change-log line describing the settings change.
+5. Stop here. Do not redo the steps below.
+
+## 3. Look for existing design work
+
+Search the project for Markdown files that look like design documents (names or headings mentioning GDD, game design, design, concept, pillars, mechanics). Propose:
+
+- `design_dir`: the folder where they live (default `design/`).
+- `main_doc`: the main design document (default `<design_dir>gdd.md`, which is created only if the user agrees).
+
+## 4. Ask about the game
+
+Ask in rounds of at most 3 questions, each with a suggested default. Skip anything the argument or existing docs already answer.
+
+1. Game name and genre, in one line.
+2. Single-player, or multiplayer / social? (default: single-player)
+3. Does it have an economy: resources earned, stored and spent? (default: no)
+4. Is it free-to-play or a live service with return visits or real-money purchases? (default: no)
+5. Is long-term replay or deep mastery a main goal? (default: no)
+6. Do story or art carry much of the experience? (default: no)
+7. A build check command to run after writing pages, if any. (default: none)
+8. A rule to apply when a new page is added, for example adding it to a docs navigation file. (default: none)
+9. Strictness: `light`, `standard` or `strict`, explained in one line each from the method. (default: `standard`)
+
+## 5. Map answers to add-ons
+
+- multiplayer or social → `multiplayer`
+- economy → `economy`
+- free-to-play or live service → `f2p`
+- replay or mastery → `mastery`
+- story or art → `story-art`
+
+Say in one plain line what each chosen add-on brings.
+
+## 6. Draft the status table
+
+Check the existing design docs against each stage's gate in the method's Stages section. For each stage give a status (Not started / Partial / Mostly done / Done / Ahead of stages), the evidence (file and section), and the next step. Do not guess: with no evidence, the stage is Not started.
+
+## 7. Write the config
+
+Build `.claude/game-design.md` from `${CLAUDE_SKILL_DIR}/config-template.md`, with the answers, `kit_version: 0.1.0`, the status table, and a change-log line with today's date. Show the whole file and write it only after approval. Write nothing else in this step.
+
+## 8. Offer the design/code boundary
+
+Offer to append `${CLAUDE_SKILL_DIR}/boundary-snippet.md` to the project's root `CLAUDE.md`, with `<main_doc>` replaced by the real path. Show the exact text first. Write it only after a yes. If `CLAUDE.md` already has a `## Design and code` section, say so and do not add a second one.
+
+## 9. Suggest the next step
+
+Name the first stage that is not Done and the command that helps with it, for example `/game-design-kit:design-concept`. Mention `/game-design-kit:design-status` for checking progress at any time.
