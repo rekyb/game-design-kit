@@ -1,0 +1,52 @@
+---
+name: design-status
+description: "Check which design stage the game is at, what is missing, and what to do next."
+argument-hint: "[optional: stage name]"
+disable-model-invocation: true
+---
+
+# Design status
+
+Argument (may be empty): $ARGUMENTS
+
+## 1. Read the method and the config
+
+1. Read `${CLAUDE_PLUGIN_ROOT}/references/method.md`.
+2. Read `.claude/game-design.md` in the project root. If it does not exist, stop: tell the user to run `/game-design-kit:design-init` first, and write nothing.
+3. Reply in the user's language.
+
+## 2. Read the design work
+
+Read `main_doc` and the other files in `design_dir`. Note which file and section supports each stage.
+
+## 3. Re-check the gates
+
+For each stage in the method's Stages section, check its 3 gate items against what the files actually say. Only what is written counts as evidence.
+
+How deep to go depends on `strictness`:
+
+- `light`: check the current stage only (the first one that is not Done).
+- `standard`: check every stage up to and including the current one, and flag work found in later stages as Ahead of stages.
+- `strict`: check every stage, item by item.
+
+If the argument names a stage, check that stage in full, whatever the strictness.
+
+## 4. Report
+
+Keep the report to 15 lines or fewer:
+
+1. **Current stage:** the first stage that is not Done, with its question from the method.
+2. **Gaps:** missing gate items, ranked P1–P3, each with the smallest fix.
+3. **Next step:** one action, naming the command that helps:
+   - Concept → `/game-design-kit:design-concept`
+   - Pillars → `/game-design-kit:design-pillars`
+   - Prototype ideas, single mechanics → `/game-design-kit:design-mechanic`
+   - Playtest → `/game-design-kit:design-playtest`
+   - Specs → `/game-design-kit:design-spec`
+   - Research, Core loop, Scope or Handoff → "conversation": there is no command for these stages yet. Give 2–3 guiding questions for that stage, drawn from its question and gate.
+
+Do not run `build_check` and do not edit any page: this command only reads and reports.
+
+## 5. Update the status table
+
+If a stage's status differs from the table in `.claude/game-design.md`, show the changed rows before/after and one change-log line with today's date. Apply them only after approval. Change nothing else in the file.
