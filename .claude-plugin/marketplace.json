@@ -1,0 +1,12 @@
+{
+  "name": "game-design-kit-local",
+  "owner": { "name": "rekyb" },
+  "description": "Local marketplace for the game-design-kit plugin.",
+  "plugins": [
+    {
+      "name": "game-design-kit",
+      "source": "./",
+      "description": "Guides game design from concept to ready-for-development using MDA and a 9-stage process."
+    }
+  ]
+}

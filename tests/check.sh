@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# Structural checks for game-design-kit, taken from the plan's Verify steps.
+# Usage: tests/check.sh [LAST_TASK]   (runs the checks for tasks 0..LAST_TASK; default 9)
+set -u
+cd "$(dirname "$0")/.."
+last=${1:-9}
+fail=0
+ok()   { echo "PASS  $1"; }
+bad()  { echo "FAIL  $1"; fail=1; }
+check() { local name=$1; shift; if "$@" >/dev/null 2>&1; then ok "$name"; else bad "$name"; fi; }
+eq()   { local name=$1 got=$2 want=$3; if [ "$got" = "$want" ]; then ok "$name"; else bad "$name (got '$got', want '$want')"; fi; }
+le()   { local name=$1 got=$2 max=$3; if [ -n "$got" ] && [ "$got" -le "$max" ]; then ok "$name"; else bad "$name (got '$got', max $max)"; fi; }
+heads() { [ -f "$1" ] && grep -c "^## " "$1" || echo 0; }
+lines() { [ -f "$1" ] && wc -l < "$1" | tr -d ' ' || echo ""; }
+
+skill_ok() { # frontmatter has exactly the 4 required keys
+  local f=$1
+  [ -f "$f" ] || return 1
+  local fm; fm=$(awk 'NR==1&&/^---$/{on=1;next} on&&/^---$/{exit} on' "$f")
+  local keys; keys=$(printf '%s\n' "$fm" | grep -oE '^[a-z-]+:' | sort | tr '\n' ' ')
+  [ "$keys" = "argument-hint: description: disable-model-invocation: name: " ] || return 1
+  printf '%s\n' "$fm" | grep -qx 'disable-model-invocation: true'
+}
+reads_method() { grep -q 'CLAUDE_PLUGIN_ROOT}/references/method.md' "$1" && grep -q '.claude/game-design.md' "$1" && grep -q 'design-init' "$1"; }
+
+check "plugin validates" claude plugin validate .
+
+if [ "$last" -ge 0 ]; then
+  check "T0 plugin.json exists" test -f .claude-plugin/plugin.json
+  check "T0 marketplace.json exists" test -f .claude-plugin/marketplace.json
+  check "T0 README.md exists" test -f README.md
+  check "T0 CHANGELOG.md exists" test -f CHANGELOG.md
+  check "T0 .gitignore exists" test -f .gitignore
+fi
+
+if [ "$last" -ge 1 ]; then
+  eq "T1 method.md has 9 sections" "$(heads references/method.md)" 9
+  le "T1 method.md <= 200 lines" "$(lines references/method.md)" 200
+  for f in core/sdt core/flow core/rite addons/story-art addons/multiplayer addons/economy addons/mastery; do
+    eq "T1 $f.md has 4 sections" "$(heads references/$f.md)" 4
+    le "T1 $f.md <= 80 lines" "$(lines references/$f.md)" 80
+  done
+  eq "T1 addons/f2p.md has 5 sections" "$(heads references/addons/f2p.md)" 5
+  le "T1 addons/f2p.md <= 80 lines" "$(lines references/addons/f2p.md)" 80
+fi
+
+skill_checks() { # task name
+  local t=$1 n=$2 f=skills/$2/SKILL.md
+  check "$t $n frontmatter has the 4 keys" skill_ok "$f"
+  le "$t $n SKILL.md <= 120 lines" "$(lines $f)" 120
+  if [ "$n" != design-init ]; then check "$t $n reads method.md and config" reads_method "$f"; fi
+}
+
+if [ "$last" -ge 2 ]; then
+  skill_checks T2 design-init
+  check "T2 config-template.md exists" test -f skills/design-init/config-template.md
+  check "T2 boundary-snippet.md has the section" grep -q "^## Design and code" skills/design-init/boundary-snippet.md
+  check "T2 fixture config exists" test -f examples/lantern-keeper/.claude/game-design.md
+  check "T2 fixture gdd exists" test -f examples/lantern-keeper/design/gdd.md
+  check "T2 fixture addons = [economy]" grep -qx 'addons: \[economy\]' examples/lantern-keeper/.claude/game-design.md
+  for k in kit_version game design_dir main_doc build_check new_page_rule strictness addons; do
+    check "T2 template has key $k" grep -q "^$k:" skills/design-init/config-template.md
+  done
+fi
+if [ "$last" -ge 3 ]; then skill_checks T3 design-status; fi
+if [ "$last" -ge 4 ]; then
+  skill_checks T4 design-concept
+  eq "T4 concept template has 6 sections" "$(heads skills/design-concept/template.md)" 6
+fi
+if [ "$last" -ge 5 ]; then
+  skill_checks T5 design-pillars
+  eq "T5 pillars template has 4 sections" "$(heads skills/design-pillars/template.md)" 4
+fi
+if [ "$last" -ge 6 ]; then
+  skill_checks T6 design-mechanic
+  check "T6 mechanic has Add-on checks" grep -q "Add-on checks" skills/design-mechanic/SKILL.md
+fi
+if [ "$last" -ge 7 ]; then
+  skill_checks T7 design-spec
+  eq "T7 spec template has 7 sections" "$(heads skills/design-spec/template.md)" 7
+fi
+if [ "$last" -ge 8 ]; then
+  skill_checks T8 design-playtest
+  eq "T8 playtest template has 7 sections" "$(heads skills/design-playtest/template.md)" 7
+fi
+if [ "$last" -ge 9 ]; then
+  check "T9 tests/smoke.md exists" test -f tests/smoke.md
+  check "T9 no real project names" bash -c '! grep -rqi "siren" --exclude-dir=docs --exclude-dir=.git --exclude-dir=.superpowers --exclude=SESSIONS.md .'
+  check "T9 CHANGELOG has 0.1.0" grep -q "0.1.0" CHANGELOG.md
+  for s in "What it is" "Install" "Commands" "Config reference" "Frameworks"; do
+    check "T9 README has '$s'" grep -q "^## $s" README.md
+  done
+fi
+
+if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi
