@@ -47,4 +47,9 @@ Write the reply in chat only. Write no files unless the user asks.
 
 ## 5. After the reply
 
-Do not change `main_doc`. If the user wants the mechanic recorded, offer to draft a spec with `/game-design-kit:design-spec`, or show a before/after for `main_doc` and write it only after approval.
+Do not change `main_doc`.
+
+- Only when the verdict is keep, end with one line offering to log the mechanic as Accepted in `<design_dir>decisions.md`. On a yes, append the row (Source `design-mechanic`, pillar marks from section 6), creating the file from the template if needed (method, Decision log section). Then say in one line that `/game-design-kit:design-sync` folds it into `main_doc`.
+- For a change or drop verdict, make no offer.
+- You may also offer to draft a spec with `/game-design-kit:design-spec`.
+- Change `main_doc` directly only if the user explicitly asks: show a before/after, write it after approval, and log the row as In GDD.

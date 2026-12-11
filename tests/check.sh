@@ -133,6 +133,11 @@ if [ "$last" -ge 10 ]; then
   check "V3 sync: one before/after" grep -qi "one before/after" $f
   check "V3 sync: sets In GDD" grep -q "In GDD" $f
   check "V3 sync: new_page_rule only if new" grep -q "only if the file is new" $f
+  for n in mechanic playtest spec; do
+    check "V4 $n writes the decision log" grep -q "decisions.md" skills/design-$n/SKILL.md
+    check "V4 $n names design-sync" grep -q "design-sync" skills/design-$n/SKILL.md
+  done
+  check "V4 mechanic: offer only on keep" grep -qi "only if the verdict is keep\|only when the verdict is keep" skills/design-mechanic/SKILL.md
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi
