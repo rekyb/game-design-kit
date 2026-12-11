@@ -125,6 +125,14 @@ if [ "$last" -ge 10 ]; then
   check "V2 fixture is 0.2.0" grep -qx "kit_version: 0.2.0" examples/lantern-keeper/.claude/game-design.md
   check "V2 fixture CLAUDE.md has the log rule" grep -q "design/decisions.md" examples/lantern-keeper/CLAUDE.md
   for s in Pending Accepted Dropped "In GDD"; do check "V2 fixture log has $s" grep -q "| $s |" examples/lantern-keeper/design/decisions.md; done
+  skill_checks V3 design-sync
+  f=skills/design-sync/SKILL.md
+  check "V3 sync: nothing to sync stops" grep -qi "nothing to sync" $f
+  check "V3 sync: groups of up to 3" grep -q "up to 3" $f
+  check "V3 sync: exception marker" grep -q "· exception" $f
+  check "V3 sync: one before/after" grep -qi "one before/after" $f
+  check "V3 sync: sets In GDD" grep -q "In GDD" $f
+  check "V3 sync: new_page_rule only if new" grep -q "only if the file is new" $f
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi
