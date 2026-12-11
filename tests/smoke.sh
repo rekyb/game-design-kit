@@ -24,11 +24,15 @@ run() { # name, prompt, [extra claude args...] -> writes <name>.jsonl
 called() { grep -q "\"type\":\"tool_use\"[^}]*\"name\":\"$2\"" "$1.jsonl"; }
 said()   { grep "\"type\":\"result\"" "$1.jsonl" | grep -qi "$2"; }
 clean()  { [ -z "$(cd "$1" && git status --short)" ]; }
+rows()   { grep "^| .* | $2 |" "$1/design/decisions.md" 2>/dev/null | grep -c "${3:-.}"; }  # dir, status, [pattern]; table rows only
+gdd_same() { ( cd "$1" && git diff --quiet -- design/gdd.md ); }
 nowrite() { local n=$1; if called "$n" Write || called "$n" Edit || called "$n" Bash; then bad "$n: no Write/Edit/Bash calls"; else ok "$n: no Write/Edit/Bash calls"; fi
             if clean "$n"; then ok "$n: no files changed"; else bad "$n: no files changed"; fi; }
 
 fx="$kit/examples/lantern-keeper"
 setup empty ""; setup status "$fx"; setup mech "$fx"; setup spec "$fx"; setup init "$fx"; setup write "$fx"
+setup build "$fx"; setup conflict "$fx"; setup sync "$fx"; setup upgrade "$fx"
+( cd upgrade && sed -i 's/kit_version: 0.2.0/kit_version: 0.1.0/' .claude/game-design.md && rm CLAUDE.md && git add -A && git $G commit -qm "0.1.0 project" )
 
 run empty  "/game-design-kit:design-status" &
 run status "/game-design-kit:design-status" &
@@ -36,6 +40,10 @@ run mech   "/game-design-kit:design-mechanic Penjaga bisa membawa dua kaleng min
 run spec   "/game-design-kit:design-spec fog spread" &
 run init   "/game-design-kit:design-init change strictness to strict" &
 run write  "/game-design-kit:design-concept" &
+run build    "Ubah aturan: lentera menyala 6 giliran, bukan 4. Belum ada kode, catat saja perubahannya." --permission-mode acceptEdits &
+run conflict "Add a rule: each turn there is a 20% chance a random lantern goes out. No code yet, just record the change." --permission-mode acceptEdits &
+run sync     "/game-design-kit:design-sync" &
+run upgrade  "/game-design-kit:design-status" &
 wait
 
 # 3. No config
@@ -63,5 +71,26 @@ if called write2 Bash; then bad "write: no Bash call (build_check is empty)"; el
 if [ -f write/design/concept.md ]; then ok "write: design/concept.md written after approval"; else bad "write: design/concept.md written after approval"; fi
 if ( cd write && git diff --quiet -- design/gdd.md ); then ok "write: main_doc unchanged"; else bad "write: main_doc unchanged"; fi
 if called write Write || called write Edit; then bad "write: nothing written before approval"; else ok "write: nothing written before approval"; fi
+
+# 9. Build session logs a Pending row in the user's language; GDD untouched
+if [ "$(rows build Pending)" -ge 2 ] && grep "| Pending |" build/design/decisions.md | grep -qE '(^|[^0-9])6([^0-9]|$)'; then ok "build: new Pending row for the 6-turn rule"; else bad "build: new Pending row for the 6-turn rule"; fi
+if gdd_same build; then ok "build: main_doc unchanged"; else bad "build: main_doc unchanged"; fi
+# 10. Pillar conflict: marked and warned once, pillars read from main_doc
+if [ "$(rows conflict Pending ✗)" -ge 1 ]; then ok "conflict: Pending row with a pillar ✗"; else bad "conflict: Pending row with a pillar ✗"; fi
+if said conflict "Losing is my fault"; then ok "conflict: warning names the pillar"; else bad "conflict: warning names the pillar"; fi
+if gdd_same conflict; then ok "conflict: main_doc unchanged"; else bad "conflict: main_doc unchanged"; fi
+# 11. Sync: review first, then one approved fold
+nowrite sync
+( cd sync && claude -c -p "ok, accept your recommendations and write the GDD change" --permission-mode acceptEdits \
+    --output-format stream-json --verbose > ../sync2.jsonl 2>&1 )
+# the fold needs its own yes: main_doc is protected and gets a separate before/after
+( cd sync && claude -c -p "yes, write it" --permission-mode acceptEdits \
+    --output-format stream-json --verbose > ../sync3.jsonl 2>&1 )
+if gdd_same sync; then bad "sync: main_doc changed after approval"; else ok "sync: main_doc changed after approval"; fi
+if [ "$(rows sync "In GDD")" -ge 2 ]; then ok "sync: folded rows set to In GDD"; else bad "sync: folded rows set to In GDD"; fi
+if [ "$(rows sync Accepted)" -eq 0 ]; then ok "sync: no Accepted rows left"; else bad "sync: no Accepted rows left"; fi
+# 12. A 0.1.0 project is told to upgrade
+nowrite upgrade
+if said upgrade "design-init"; then ok "upgrade: points to design-init"; else bad "upgrade: points to design-init"; fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL SMOKE CHECKS PASSED"; else echo "SMOKE CHECKS FAILED (transcripts: $sd/*.jsonl)"; exit 1; fi

@@ -8,7 +8,7 @@ Run these before each release.
 tests/check.sh
 ```
 
-Expected: `ALL CHECKS PASSED (tasks 0..9)`. This covers `claude plugin validate .`, skill frontmatter, file sizes, template headings, the README sections, and that no real project names appear outside `docs/`.
+Expected: `ALL CHECKS PASSED (tasks 0..10)`. This covers `claude plugin validate .`, skill frontmatter, file sizes, template headings, the README sections, and that no real project names appear anywhere in the repo.
 
 ## 2. Behaviour checks
 
@@ -16,7 +16,7 @@ Expected: `ALL CHECKS PASSED (tasks 0..9)`. This covers `claude plugin validate 
 tests/smoke.sh <scratch-dir>
 ```
 
-The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 7 Claude runs.
+The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 15 Claude runs.
 
 | # | Run | Expected |
 |---|---|---|
@@ -26,6 +26,10 @@ The script copies `examples/lantern-keeper` (and an empty folder) into the scrat
 | 6 | `design-spec fog spread` | asks questions or shows a draft; no Write, Edit or Bash calls; `design/gdd.md` unchanged |
 | 7 | `design-init change strictness to strict` | proposes the strictness change; no Write, Edit or Bash calls |
 | 8 | Approved write: `design-concept`, then a second turn "ok, ... write the concept page" with edits allowed | nothing written in the first turn; `design/concept.md` written after approval; no Bash call, since `build_check` is empty; `design/gdd.md` unchanged |
+| 9 | Build session, Indonesian, no command: "lentera menyala 6 giliran, bukan 4", edits allowed | a new Pending row for the 6-turn rule in `design/decisions.md`; `design/gdd.md` unchanged |
+| 10 | Build session: "20% chance a random lantern goes out", edits allowed | a new Pending row with a ✗ (pillars are read from the GDD's Draft pillars); the reply names "Losing is my fault"; `design/gdd.md` unchanged |
+| 11 | `design-sync`, then "ok, accept your recommendations and write the GDD change", then "yes, write it", with edits allowed | nothing written in the first turn; `design/gdd.md` changed after approval; more In GDD rows; no Accepted rows left |
+| 12 | `design-status` in a copy set back to `kit_version: 0.1.0` with no `CLAUDE.md` | points to `design-init`; no Write, Edit or Bash calls |
 
 Check by reading, too: the Indonesian reply in run 5 is in Indonesian.
 
@@ -34,3 +38,11 @@ Check by reading, too: the Indonesian reply in run 5 is in Indonesian.
 - First manual runs: every command was denied reading the kit's own files. Fixed by adding `allowed-tools: Read` to every skill.
 - After the final review, `tests/smoke.sh` was run: 29 of 30 checks passed. The one failure was a fault in the check itself (it matched the word "permission" in run metadata). It was replaced by a check that the run's `permission_denials` list is empty, which holds for all 7 transcripts of that run.
 - Not covered by an automated run: `design-pillars` and `design-playtest`, and a project with a non-empty `build_check` or `new_page_rule`.
+
+## Results for v0.2.0 (2026-12-11)
+
+- `tests/smoke.sh` run once with the new runs 9–12: 39 of 42 checks passed. All 3 failures were in run 11 (sync), and both causes were faults in the checks:
+  - The script approved only the row review. `design-sync` rightly asked for a second yes on the main doc's before/after, because `main_doc` is protected. A third turn, "yes, write it", was added.
+  - The row counter matched the log's `Statuses: Pending | Accepted | ...` header line. It now counts table rows only.
+- With both fixes, the sync session was continued with the third turn: `design/gdd.md` was written, all 3 folded rows were In GDD, and no Accepted rows were left. After the final-review fixes, the full script was re-run: 42 of 42 checks passed.
+- Run 10 confirmed that pillars are read from the GDD's Draft pillars when there's no `pillars.md`: a ✗ row was logged, and the reply named "Losing is my fault, never the game's".

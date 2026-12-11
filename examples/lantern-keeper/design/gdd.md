@@ -19,6 +19,7 @@
 - The keeper moves 3 tiles per turn and refills a lantern with oil from the oil can.
 - Oil comes from refill stations around the village.
 - Fog spreads 2 tiles each turn. Next turn's fog is shown in advance.
+- The night lasts 12 turns.
 - The night is won if at least one lantern is still lit at dawn.
 
 ## Draft pillars

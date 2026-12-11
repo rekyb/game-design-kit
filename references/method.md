@@ -130,3 +130,34 @@ The config's `strictness` sets how much process each command applies:
 - `main_doc` is protected. Any change to it is shown as before/after and written only after the user approves.
 - Never overwrite an existing design file without showing the change first.
 - After a stage's deliverable is written, propose the status-table update and a change-log line in `.claude/game-design.md`; apply them after approval.
+- Design decisions are recorded in the decision log (see Decision log).
+
+## Decision log
+
+`<design_dir>decisions.md` records every design decision, one row each, so the main doc can catch up in reviewed batches. Create it from `${CLAUDE_PLUGIN_ROOT}/skills/design-sync/log-template.md` on first write; it is a new page, so Writing files applies.
+
+Columns: `| Date | Decision | Status | Source | Pillars |`. New rows go at the bottom; rows are never deleted. Status values stay in English; the Decision text is in the user's language.
+
+- **Pending:** recorded during a build, not yet reviewed.
+- **Accepted:** the user said yes; not in `main_doc` yet.
+- **Dropped:** rejected; kept as history.
+- **In GDD:** written into `main_doc`.
+
+Source: `build session`, `design-mechanic`, `design-playtest`, `design-spec`, `design-sync`, or `user request`.
+
+Pillars: for each pillar whose decision test applies, ✓, or ✗ with a reason of 6 words or fewer. Write `n/a` if no test applies, `not written` if there are no pillars. Read pillars from `<design_dir>pillars.md`, else from a pillars section in `main_doc`; for draft pillars without decision tests, judge against the pillar statement. An entry accepted despite a ✗ as a deliberate exception gets ` · exception` appended.
+
+A **design rule change** is a change to anything the player meets as a rule: numbers and costs, win or lose conditions, resources and their sources and sinks, timers, chances, new or removed mechanics, entities or actions, and how rules interact. Refactors, bug fixes that restore intended behaviour, performance work, and art or UI polish that changes no rule are not logged. When unsure, log it as Pending.
+
+Who writes rows:
+
+| Writer | When | Status |
+|---|---|---|
+| Build session (project `CLAUDE.md`) | a request changes a design rule | Pending |
+| `design-mechanic` | verdict keep, and the user accepts logging it | Accepted |
+| `design-playtest` | each fix the user accepts | Accepted |
+| `design-spec` | the spec settles or changes a rule relative to `main_doc` | Accepted |
+| `design-sync` | reviewing Pending rows; folding into `main_doc` | Accepted, Dropped, In GDD |
+| Any command or session | the user explicitly asks for a direct `main_doc` change, after it is written | In GDD |
+
+Commands write rows only after the user's yes, except build sessions, which write Pending and say so in one line. Only `design-sync`, or an explicit user request, changes `main_doc` from the log.

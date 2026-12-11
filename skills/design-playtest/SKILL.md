@@ -44,7 +44,7 @@ Compare what testers showed with the intended feeling in the concept and the pri
 
 1. Fill `${CLAUDE_SKILL_DIR}/template.md` and show the full draft in chat.
 2. After approval, write `<design_dir>playtests/YYYY-MM-DD-<topic>.md`, using today's local date and an English kebab-case topic.
-3. Do not change `main_doc` or any spec. If a fix is accepted, propose that change as before/after and make it only after approval.
+3. Do not change `main_doc` or any spec. For each fix the user accepts, append an Accepted row to `<design_dir>decisions.md` (Source `design-playtest`), after showing the rows and getting a yes; create the file from the template if needed (method, Decision log section). Say that `/game-design-kit:design-sync` folds them into `main_doc`. Change `main_doc` directly only if the user explicitly asks: before/after, approval, and the row logged as In GDD.
 4. Apply `new_page_rule` only if the file is new and the rule is not empty. Run `build_check` only if it is not empty. See the method's Writing files section.
 
 ## 7. Update the status

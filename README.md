@@ -15,6 +15,10 @@ It is a design partner, not an autopilot:
 
 The kit is game-agnostic. Everything specific to a game lives in that project's own `.claude/game-design.md`. The example project in `examples/lantern-keeper/` uses an invented game.
 
+## Documentation
+
+The full guide is in [`docs/`](docs/README.md): [getting started](docs/getting-started.md), [the workflow](docs/workflow.md), [commands](docs/commands.md), [configuration](docs/configuration.md) and [concepts](docs/concepts.md).
+
 ## Install
 
 From the project where you design your game:
@@ -28,7 +32,7 @@ claude plugin install game-design-kit@game-design-kit-local --scope project
 
 ## Commands
 
-All commands run only when you type them. Typical order: init, concept, pillars, mechanic (whenever you have an idea), playtest, spec. Run status at any time.
+All commands run only when you type them. Typical order: init, concept, pillars, mechanic (whenever you have an idea), playtest, spec, then sync whenever decisions pile up during building. Run status at any time.
 
 | Command | What it does |
 |---|---|
@@ -39,6 +43,7 @@ All commands run only when you type them. Typical order: init, concept, pillars,
 | `/game-design-kit:design-mechanic` | Analyzes one mechanic idea through MDA, the pillars and enabled add-ons |
 | `/game-design-kit:design-playtest` | Turns raw playtest notes into a report with ranked issues and single-change fixes |
 | `/game-design-kit:design-spec` | Writes a feature spec and checks whether it is ready for development |
+| `/game-design-kit:design-sync` | Reviews the decision log and folds accepted decisions into the main design document in one batch |
 
 Stages 3 (Research), 4 (Core loop), 8 (Scope) and 9 (Handoff) have no command yet. `design-status` gives guiding questions for them.
 
@@ -81,4 +86,3 @@ Add-ons, switched on per project:
 
 - `tests/check.sh` runs the structural checks.
 - `tests/smoke.sh <scratch-dir>` runs the behaviour checks with real Claude runs; `tests/smoke.md` explains them.
-- `docs/plans/` holds the implementation plan.
