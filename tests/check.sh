@@ -115,6 +115,16 @@ if [ "$last" -ge 10 ]; then
   check "V1 method: design rule change defined" grep -qi "design rule change" references/method.md
   check "V1 log template exists" test -f skills/design-sync/log-template.md
   check "V1 log template columns" grep -q "| Date | Decision | Status | Source | Pillars |" skills/design-sync/log-template.md
+  sn=skills/design-init/boundary-snippet.md
+  check "V2 snippet heading" grep -q "^## Design and code" $sn
+  for w in "<design_dir>decisions.md" Pending pillars.md design-sync "bug fix" "<main_doc>"; do check "V2 snippet mentions $w" grep -q "$w" $sn; done
+  le "V2 snippet <= 30 lines" "$(lines $sn)" 30
+  check "V2 init writes 0.2.0" grep -q "kit_version: 0.2.0" skills/design-init/SKILL.md
+  check "V2 init upgrades below 0.2.0" grep -q "below \`0.2.0\`" skills/design-init/SKILL.md
+  check "V2 template is 0.2.0" grep -qx "kit_version: 0.2.0" skills/design-init/config-template.md
+  check "V2 fixture is 0.2.0" grep -qx "kit_version: 0.2.0" examples/lantern-keeper/.claude/game-design.md
+  check "V2 fixture CLAUDE.md has the log rule" grep -q "design/decisions.md" examples/lantern-keeper/CLAUDE.md
+  for s in Pending Accepted Dropped "In GDD"; do check "V2 fixture log has $s" grep -q "| $s |" examples/lantern-keeper/design/decisions.md; done
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

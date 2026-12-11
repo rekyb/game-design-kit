@@ -18,11 +18,17 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/method.md`. Follow its Working loop, Lang
 
 If `.claude/game-design.md` exists in the project root:
 
-1. Show the current settings from its frontmatter as a short list.
-2. Ask what to change. If the argument already says what to change, use it.
-3. Show the frontmatter before/after and write it only after approval.
-4. Change **only the frontmatter**. Keep the `# Design status` table and the `# Change log` exactly as they are, and add one change-log line describing the settings change.
-5. Stop here. Do not redo the steps below.
+1. If its `kit_version` is below `0.2.0`, offer the upgrade first:
+   - set `kit_version: 0.2.0`;
+   - in the project's root `CLAUDE.md`, replace an existing `## Design and code` section (up to the next `## ` heading or the end) with `${CLAUDE_SKILL_DIR}/boundary-snippet.md`, placeholders filled in, shown as before/after;
+   - if there is no such section, offer to add it, and say in one line that build sessions log design decisions only through it;
+   - add one change-log line, e.g. "Upgraded to game-design-kit 0.2.0".
+   Show every change and write only after a yes. Then continue with any other change the user asked for.
+2. Show the current settings from its frontmatter as a short list.
+3. Ask what to change. If the argument already says what to change, use it.
+4. Show the frontmatter before/after and write it only after approval.
+5. Apart from the upgrade above, change **only the frontmatter**. Keep the `# Design status` table and the `# Change log` exactly as they are, and add one change-log line describing the settings change.
+6. Stop here. Do not redo the steps below.
 
 ## 3. Look for existing design work
 
@@ -61,13 +67,13 @@ Check the existing design docs against each stage's gate in the method's Stages 
 
 ## 7. Write the config
 
-Build `.claude/game-design.md` from `${CLAUDE_SKILL_DIR}/config-template.md`, with the answers, `kit_version: 0.1.0`, the status table, and a change-log line with today's date. Put the game name in double quotes. Show the whole file and write it only after approval.
+Build `.claude/game-design.md` from `${CLAUDE_SKILL_DIR}/config-template.md`, with the answers, `kit_version: 0.2.0`, the status table, and a change-log line with today's date. Put the game name in double quotes. Show the whole file and write it only after approval.
 
 If `main_doc` does not exist yet, offer to create a skeleton for it: a title and empty `## Concept`, `## Pillars`, `## Core loop` and `## Open questions` sections. Show it first and write it only after a yes. If the user says no, leave `main_doc` as a path that later commands treat as empty.
 
 ## 8. Offer the design/code boundary
 
-Offer to append `${CLAUDE_SKILL_DIR}/boundary-snippet.md` to the project's root `CLAUDE.md`, with `<main_doc>` replaced by the real path. Show the exact text first. Write it only after a yes. If `CLAUDE.md` already has a `## Design and code` section, say so and do not add a second one.
+Offer to append `${CLAUDE_SKILL_DIR}/boundary-snippet.md` to the project's root `CLAUDE.md`, with `<main_doc>` and `<design_dir>` replaced by the real paths. Say in one line that this section is how build sessions record design decisions in the decision log. Show the exact text first. Write it only after a yes. If `CLAUDE.md` already has a `## Design and code` section, say so and do not add a second one.
 
 ## 9. Suggest the next step
 

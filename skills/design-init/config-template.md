@@ -1,5 +1,5 @@
 ---
-kit_version: 0.1.0
+kit_version: 0.2.0
 game: <game name>
 design_dir: design/
 main_doc: design/gdd.md

@@ -1,5 +1,5 @@
 ---
-kit_version: 0.1.0
+kit_version: 0.2.0
 game: Lantern Keeper
 design_dir: design/
 main_doc: design/gdd.md
@@ -27,3 +27,4 @@ Status values: Not started | Partial | Mostly done | Done | Ahead of stages
 # Change log
 
 - 2026-12-08: Project set up with game-design-kit.
+- 2026-12-11: Upgraded to game-design-kit 0.2.0.
