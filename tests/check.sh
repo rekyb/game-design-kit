@@ -138,6 +138,12 @@ if [ "$last" -ge 10 ]; then
     check "V4 $n names design-sync" grep -q "design-sync" skills/design-$n/SKILL.md
   done
   check "V4 mechanic: offer only on keep" grep -qi "only if the verdict is keep\|only when the verdict is keep" skills/design-mechanic/SKILL.md
+  f=skills/design-status/SKILL.md
+  check "V5 status reads the log" grep -q "decisions.md" $f
+  check "V5 status points to design-sync" grep -q "design-sync" $f
+  check "V5 status: lag line" grep -q "Decision log:" $f
+  check "V5 status: upgrade gap" grep -q "below \`0.2.0\`" $f
+  check "V5 status: still 15 lines" grep -q "15 lines or fewer" $f
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi
