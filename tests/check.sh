@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Structural checks for game-design-kit, taken from the plan's Verify steps.
-# Usage: tests/check.sh [LAST_TASK]   (runs the checks for tasks 0..LAST_TASK; default 9)
+# Usage: tests/check.sh [LAST_TASK]   (runs the checks for tasks 0..LAST_TASK; default 10)
 set -u
 cd "$(dirname "$0")/.."
-last=${1:-9}
+last=${1:-10}
 fail=0
 ok()   { echo "PASS  $1"; }
 bad()  { echo "FAIL  $1"; fail=1; }
@@ -35,7 +35,7 @@ if [ "$last" -ge 0 ]; then
 fi
 
 if [ "$last" -ge 1 ]; then
-  eq "T1 method.md has 9 sections" "$(heads references/method.md)" 9
+  eq "T1 method.md has 10 sections" "$(heads references/method.md)" 10
   le "T1 method.md <= 200 lines" "$(lines references/method.md)" 200
   for f in core/sdt core/flow core/rite addons/story-art addons/multiplayer addons/economy addons/mastery; do
     eq "T1 $f.md has 4 sections" "$(heads references/$f.md)" 4
@@ -105,6 +105,16 @@ if [ "$last" -ge 9 ]; then
     check "F6 $n: new_page_rule only for a new file" grep -q "only if the file is new" skills/design-$n/SKILL.md
   done
   check "F7 init: design_dir ends with /" grep -q "ends with \`/\`" skills/design-init/SKILL.md
+fi
+
+if [ "$last" -ge 10 ]; then
+  # 0.2.0: decision log and design-sync
+  check "V1 method has Decision log" grep -q "^## Decision log" references/method.md
+  check "V1 method: log path" grep -q "decisions.md" references/method.md
+  for s in Pending Accepted Dropped "In GDD"; do check "V1 method: status $s" grep -q "$s" references/method.md; done
+  check "V1 method: design rule change defined" grep -qi "design rule change" references/method.md
+  check "V1 log template exists" test -f skills/design-sync/log-template.md
+  check "V1 log template columns" grep -q "| Date | Decision | Status | Source | Pillars |" skills/design-sync/log-template.md
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi
