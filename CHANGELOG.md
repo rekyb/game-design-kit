@@ -2,6 +2,16 @@
 
 All notable changes to this project are listed here. Versions follow semantic versioning.
 
+## 0.2.0 - 2026-12-11
+
+- Decision log: `<design_dir>decisions.md` records every design decision with a status (Pending, Accepted, Dropped, In GDD) and pillar marks.
+- Build sessions log design-rule changes as Pending through the project's `CLAUDE.md` section, and warn in one sentence when a change breaks a pillar.
+- New command `design-sync`: reviews Pending entries and folds Accepted ones into the main doc in one approved before/after.
+- `design-mechanic`, `design-playtest` and `design-spec` record accepted decisions in the log instead of proposing main-doc edits.
+- `design-status` reports how far the main doc lags behind the log, and flags projects that need the 0.2.0 upgrade.
+- `design-init` upgrades 0.1.0 projects.
+- User guide in `docs/`.
+
 ## 0.1.0 - 2026-12-08
 
 First release.

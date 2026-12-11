@@ -83,3 +83,14 @@ Testers are usually right that something is wrong, and usually wrong about how t
 ## Spec status
 
 A feature spec moves through Draft, Prototyped, Playtested and Ready for dev. `design-spec` sets the highest status the spec actually meets.
+
+## Decision log
+
+`design/decisions.md` has one dated row per design decision, with its source and how it fits each pillar (✓, or ✗ with a short reason). Rows move through four statuses:
+
+- **Pending:** recorded during a build, not reviewed yet.
+- **Accepted:** you said yes, but it isn't in the GDD yet.
+- **Dropped:** rejected, and kept as history.
+- **In GDD:** written into the main design doc.
+
+The log keeps the GDD honest without filling it with maybes. Only `design-sync`, or an edit you explicitly ask for, moves decisions into the GDD.

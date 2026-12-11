@@ -17,6 +17,7 @@ The stages are not a one-way line. A playtest that sends you back to your pillar
 | 7 | Specs | Exactly how does each rule work? | `design-spec` | `design/specs/<feature>.md` |
 | 8 | Scope | What do we build first, and what do we cut? | conversation | `design/scope.md` |
 | 9 | Handoff | Can the team build without guessing? | conversation | `design/handoff.md` |
+| any | Building | Does the GDD still describe the game? | `design-sync` | `design/decisions.md`, then the GDD |
 
 Paths assume the default `design_dir` of `design/`. All commands start with `/game-design-kit:`.
 
@@ -89,16 +90,48 @@ For both stages, `design-status` gives you guiding questions and can save the re
 
 ## When you start building
 
-This is where projects most often lose the thread. Once a prototype turns into real code, the work shifts to building, fixing and tweaking, and the design docs quietly stop describing the game. Four habits keep them in step:
+This is where projects most often lose the thread. Once a prototype turns into real code, the work shifts to building, fixing and tweaking, and the design docs quietly stop describing the game. The kit keeps them in step with a **decision log**, `design/decisions.md`.
 
-1. **Every new mechanic goes through `design-mechanic` before it's built.** A new resource, a win condition, a timed bonus, an upgrade tier: each is a mechanic. The analysis takes a minute, and it's the only point where the idea gets checked against your pillars. If the verdict is "keep" but it pulls against a pillar, record the exception on purpose.
-2. **A day of "play it, fix it" is a playtest.** When you've been playing your own build and sending fixes all day, collect the notes and run `design-playtest` once at the end. Your fixes become findings, and the pattern behind them becomes visible.
-3. **Record the prototype's answer.** When a throwaway prototype grows into the real build, write down the answer to its question before moving on. The Prototype gate needs that answer.
-4. **Fold decisions back into the main doc.** Implementation plans, task lists and code comments are not the design. When a number or rule settles (a price, a capacity, a goal), propose it into the main doc. The kit shows the change as before/after.
+### What happens during a build
 
-If you use another planning or build workflow next to the kit, give it your pillars and the relevant spec as input. That way every build plan points back to the design.
+You don't need a kit command running. The "Design and code" section that `design-init` adds to your project's `CLAUDE.md` tells Claude:
 
-Run `design-status` at the start of each build session. It flags stages whose evidence no longer matches the files.
+- When a request changes a design rule (a number, a cost, a win condition, a resource, a timer, a chance, a new mechanic), add a row to `design/decisions.md` with status **Pending**, and say so in one line. It doesn't stop to ask.
+- Check the change against your pillars. If it breaks one, mark it ✗ and warn you in one sentence. You keep working.
+- Don't touch the GDD.
+
+Refactors, bug fixes and polish that change no rule aren't logged.
+
+A build session might go like this:
+
+```
+You:    Make lanterns burn for 6 turns instead of 4.
+Claude: Done. Logged as Pending in design/decisions.md.
+
+You:    Add a 20% chance each turn that a random lantern goes out.
+Claude: Done. Logged as Pending. Heads-up: this pulls against
+        "Losing is my fault, never the game's".
+```
+
+### Folding decisions into the GDD
+
+When the log has built up (after a playtest round, at a milestone, or when `design-status` says so), run `/game-design-kit:design-sync`:
+
+1. It goes through the Pending rows a few at a time. You accept, change or drop each one. A row that breaks a pillar can also be accepted as a deliberate exception, or left Pending while you review the pillar.
+2. It drafts **one** before/after for the GDD covering every accepted decision.
+3. After you approve, it writes the GDD and marks those rows **In GDD**.
+
+`design-mechanic`, `design-playtest` and `design-spec` feed the same log. When you accept something in them, it's logged as **Accepted** and reaches the GDD at the next sync.
+
+### Habits that still matter
+
+1. **Run new mechanics through `design-mechanic` before building them** when you have a minute. The log catches what you skip, but the full analysis catches more, such as degenerate strategies and clashes.
+2. **A day of "play it, fix it" is a playtest.** Collect the notes and run `design-playtest` once at the end. Your fixes become findings.
+3. **Record the prototype's answer.** When a throwaway prototype grows into the real build, write down the answer to its question. The Prototype gate needs it.
+
+If you use another planning or build workflow next to the kit, give it your pillars and the relevant spec as input, so every build plan points back to the design.
+
+Run `design-status` at the start of each build session. It reports how far the GDD lags behind the log, and it warns when build sessions aren't logging at all.
 
 ## Going back is normal
 

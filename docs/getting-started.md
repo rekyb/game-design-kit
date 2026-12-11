@@ -19,7 +19,7 @@ claude plugin install game-design-kit@game-design-kit-local --scope project
 
 `<path-to-game-design-kit>` is the folder you cloned this repository into. With `--scope project`, the kit is installed only for this game.
 
-To check the install, start Claude Code in the game folder and type `/game-design-kit:`. All seven commands should be listed.
+To check the install, start Claude Code in the game folder and type `/game-design-kit:`. All eight commands should be listed.
 
 ## 2. Set up the project
 
@@ -45,7 +45,7 @@ Init does the following:
 4. **Drafts the status table** by checking your existing docs against each stage's gate. A stage with no written evidence is marked Not started.
 5. **Shows the whole config file**, then writes `.claude/game-design.md` once you say yes.
 6. **Offers to create the main doc** with a skeleton if it doesn't exist yet.
-7. **Offers a short "Design and code" section** for your project's `CLAUDE.md`. It tells Claude that the design doc is the source of truth and that code must never quietly change a design rule. Accept it if code will live in the same project.
+7. **Offers a short "Design and code" section** for your project's `CLAUDE.md`. It tells Claude that the design doc is the source of truth, that code must never quietly change a design rule, and that design changes made while building go into the decision log. Accept it if code will live in the same project.
 
 To change a setting later, run init again. It shows the current settings and changes only what you ask for. Your status table and change log stay as they are.
 

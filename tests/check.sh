@@ -144,6 +144,11 @@ if [ "$last" -ge 10 ]; then
   check "V5 status: lag line" grep -q "Decision log:" $f
   check "V5 status: upgrade gap" grep -q "below \`0.2.0\`" $f
   check "V5 status: still 15 lines" grep -q "15 lines or fewer" $f
+  check "V7 README lists design-sync" grep -q "design-sync" README.md
+  check "V7 docs: commands has design-sync" grep -q "^## design-sync" docs/commands.md
+  check "V7 docs: workflow mentions the log" grep -q "decisions.md" docs/workflow.md
+  check "V7 CHANGELOG has 0.2.0" grep -q "^## 0.2.0" CHANGELOG.md
+  check "V7 plugin version" grep -q '"version": "0.2.0"' .claude-plugin/plugin.json
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

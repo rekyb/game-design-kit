@@ -15,4 +15,4 @@ How to use game-design-kit to design a game, from first idea to ready for develo
 
 ## Example
 
-`examples/lantern-keeper/` is a small invented game set up with the kit. It has a config with a status table and a short design document. These pages use it for their examples.
+`examples/lantern-keeper/` is a small invented game set up with the kit. It has a config with a status table, a short design document, a decision log and a `CLAUDE.md` with the "Design and code" section. These pages use it for their examples.
