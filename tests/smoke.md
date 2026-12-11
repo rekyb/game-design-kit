@@ -8,7 +8,7 @@ Run these before each release.
 tests/check.sh
 ```
 
-Expected: `ALL CHECKS PASSED (tasks 0..9)`. This covers `claude plugin validate .`, skill frontmatter, file sizes, template headings, the README sections, and that no real project names appear outside `docs/`.
+Expected: `ALL CHECKS PASSED (tasks 0..9)`. This covers `claude plugin validate .`, skill frontmatter, file sizes, template headings, the README sections, and that no real project names appear anywhere in the repo.
 
 ## 2. Behaviour checks
 

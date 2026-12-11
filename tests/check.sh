@@ -86,7 +86,7 @@ if [ "$last" -ge 8 ]; then
 fi
 if [ "$last" -ge 9 ]; then
   check "T9 tests/smoke.md exists" test -f tests/smoke.md
-  check "T9 no real project names" bash -c '! grep -rqi "sire""n" --exclude-dir=docs --exclude-dir=.git --exclude-dir=.superpowers --exclude=SESSIONS.md .'
+  check "T9 no real project names" bash -c '! grep -rqiE "sire""n|warne""t" --exclude-dir=.git --exclude-dir=.superpowers --exclude=SESSIONS.md .'
   check "T9 CHANGELOG has 0.1.0" grep -q "0.1.0" CHANGELOG.md
   for s in "What it is" "Install" "Commands" "Config reference" "Frameworks"; do
     check "T9 README has '$s'" grep -q "^## $s" README.md

@@ -15,6 +15,10 @@ It is a design partner, not an autopilot:
 
 The kit is game-agnostic. Everything specific to a game lives in that project's own `.claude/game-design.md`. The example project in `examples/lantern-keeper/` uses an invented game.
 
+## Documentation
+
+The full guide is in [`docs/`](docs/README.md): [getting started](docs/getting-started.md), [the workflow](docs/workflow.md), [commands](docs/commands.md), [configuration](docs/configuration.md) and [concepts](docs/concepts.md).
+
 ## Install
 
 From the project where you design your game:
@@ -81,4 +85,3 @@ Add-ons, switched on per project:
 
 - `tests/check.sh` runs the structural checks.
 - `tests/smoke.sh <scratch-dir>` runs the behaviour checks with real Claude runs; `tests/smoke.md` explains them.
-- `docs/plans/` holds the implementation plan.
