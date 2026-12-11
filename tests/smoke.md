@@ -44,5 +44,5 @@ Check by reading, too: the Indonesian reply in run 5 is in Indonesian.
 - `tests/smoke.sh` run once with the new runs 9–12: 39 of 42 checks passed. All 3 failures were in run 11 (sync), and both causes were faults in the checks:
   - The script approved only the row review. `design-sync` rightly asked for a second yes on the main doc's before/after, because `main_doc` is protected. A third turn, "yes, write it", was added.
   - The row counter matched the log's `Statuses: Pending | Accepted | ...` header line. It now counts table rows only.
-- With both fixes, the sync session was continued with the third turn: `design/gdd.md` was written, all 3 folded rows were In GDD, and no Accepted rows were left. The full script was not re-run after the fixes.
+- With both fixes, the sync session was continued with the third turn: `design/gdd.md` was written, all 3 folded rows were In GDD, and no Accepted rows were left. After the final-review fixes, the full script was re-run: 42 of 42 checks passed.
 - Run 10 confirmed that pillars are read from the GDD's Draft pillars when there's no `pillars.md`: a ✗ row was logged, and the reply named "Losing is my fault, never the game's".
