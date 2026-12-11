@@ -156,7 +156,7 @@ Who writes rows:
 | Build session (project `CLAUDE.md`) | a request changes a design rule | Pending |
 | `design-mechanic` | verdict keep, and the user accepts logging it | Accepted |
 | `design-playtest` | each fix the user accepts | Accepted |
-| `design-spec` | the spec settles a rule `main_doc` does not state | Accepted |
+| `design-spec` | the spec settles or changes a rule relative to `main_doc` | Accepted |
 | `design-sync` | reviewing Pending rows; folding into `main_doc` | Accepted, Dropped, In GDD |
 | Any command or session | the user explicitly asks for a direct `main_doc` change, after it is written | In GDD |
 

@@ -24,6 +24,7 @@ If `.claude/game-design.md` exists in the project root:
    - if there is no such section, offer to add it, and say in one line that build sessions log design decisions only through it;
    - add one change-log line, e.g. "Upgraded to game-design-kit 0.2.0".
    Show every change and write only after a yes. Then continue with any other change the user asked for.
+   If `kit_version` is already `0.2.0` or later but the project's `CLAUDE.md` has no `## Design and code` section mentioning `decisions.md`, offer to add or replace it the same way, whatever the `kit_version`. If the user declines the section here or in step 8, add the change-log line "Design and code section declined" so `design-status` stops flagging it.
 2. Show the current settings from its frontmatter as a short list.
 3. Ask what to change. If the argument already says what to change, use it.
 4. Show the frontmatter before/after and write it only after approval.
@@ -73,7 +74,7 @@ If `main_doc` does not exist yet, offer to create a skeleton for it: a title and
 
 ## 8. Offer the design/code boundary
 
-Offer to append `${CLAUDE_SKILL_DIR}/boundary-snippet.md` to the project's root `CLAUDE.md`, with `<main_doc>` and `<design_dir>` replaced by the real paths. Say in one line that this section is how build sessions record design decisions in the decision log. Show the exact text first. Write it only after a yes. If `CLAUDE.md` already has a `## Design and code` section, say so and do not add a second one.
+Offer to append `${CLAUDE_SKILL_DIR}/boundary-snippet.md` to the project's root `CLAUDE.md`, with `<main_doc>` and `<design_dir>` replaced by the real paths. Say in one line that this section is how build sessions record design decisions in the decision log. Show the exact text first. Write it only after a yes. If `CLAUDE.md` already has a `## Design and code` section, say so and do not add a second one. If the user declines, add the change-log line "Design and code section declined".
 
 ## 9. Suggest the next step
 

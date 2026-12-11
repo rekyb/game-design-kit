@@ -44,7 +44,7 @@ Fill `${CLAUDE_SKILL_DIR}/template.md` section by section. Ask for what is missi
 
 1. Show the full draft in chat.
 2. After approval, write `<design_dir>specs/<feature>.md`, with `<feature>` in English kebab-case. If it exists, show before/after first.
-3. Never edit `main_doc` as a side effect. For each rule the spec settles that `main_doc` does not state yet, propose an Accepted row for `<design_dir>decisions.md` (Source `design-spec`, Decision text citing `specs/<feature>.md`) and append it after a yes; create the file from the template if needed (method, Decision log section). Say that `/game-design-kit:design-sync` folds them into `main_doc`. Change `main_doc` directly only if the user explicitly asks: before/after, approval, and the row logged as In GDD.
+3. Never edit `main_doc` as a side effect. For each rule the spec settles or changes relative to `main_doc` (new, or different from what `main_doc` says), propose an Accepted row for `<design_dir>decisions.md` (Source `design-spec`, Decision text citing `specs/<feature>.md`) and append it after a yes; create the file from the template if needed (method, Decision log section). Say that `/game-design-kit:design-sync` folds them into `main_doc`. Change `main_doc` directly only if the user explicitly asks: before/after, approval, and the row logged as In GDD.
 4. Apply `new_page_rule` only if the file is new and the rule is not empty. Run `build_check` only if it is not empty. See the method's Writing files section.
 
 ## 6. Report the ready-for-dev gate

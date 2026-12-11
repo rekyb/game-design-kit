@@ -40,7 +40,7 @@ Keep the report to 15 lines or fewer:
 
 1. **Current stage:** the first stage that is not Done, with its question from the method.
 2. **Gaps:** missing gate items, ranked P1–P3, each with the smallest fix. Two more gaps join this list:
-   - **Upgrade gap:** if the config's `kit_version` is below `0.2.0`, or `CLAUDE.md` has no `## Design and code` section that mentions `decisions.md`, add a P1: "build sessions aren't logging decisions", fix: `/game-design-kit:design-init`.
+   - **Upgrade gap:** if the config's `kit_version` is below `0.2.0`, or `CLAUDE.md` has no `## Design and code` section that mentions `decisions.md` and the config's change log has no "Design and code section declined" line, add a P1: "build sessions aren't logging decisions", fix: `/game-design-kit:design-init`.
    - **Decision log lag:** if the log has Pending or Accepted rows, add one line `Decision log: N Pending, M Accepted not in GDD`, plus `, K pillar warnings` when K Pending rows carry a ✗. Rank it P1 if K is above 0, else P2. Leave it out if there is no log or both counts are 0.
 3. **Next step:** one action for the highest-ranked gap (on a tie, the stage gap comes first), naming the command that helps:
    - Upgrade gap → `/game-design-kit:design-init`

@@ -86,7 +86,7 @@ if [ "$last" -ge 8 ]; then
 fi
 if [ "$last" -ge 9 ]; then
   check "T9 tests/smoke.md exists" test -f tests/smoke.md
-  check "T9 no real project names" bash -c '! grep -rqiE "sire""n|warne""t" --exclude-dir=.git --exclude-dir=.superpowers --exclude=SESSIONS.md .'
+  check "T9 no real project names" bash -c '! grep -rqiE "sire""n|warne""t|mampi""r|dari 3 p""c|rp 5\\.000|renovas""i|sebla""k" --exclude-dir=.git --exclude-dir=.superpowers --exclude=SESSIONS.md .'
   check "T9 CHANGELOG has 0.1.0" grep -q "0.1.0" CHANGELOG.md
   for s in "What it is" "Install" "Commands" "Config reference" "Frameworks"; do
     check "T9 README has '$s'" grep -q "^## $s" README.md
@@ -149,6 +149,16 @@ if [ "$last" -ge 10 ]; then
   check "V7 docs: workflow mentions the log" grep -q "decisions.md" docs/workflow.md
   check "V7 CHANGELOG has 0.2.0" grep -q "^## 0.2.0" CHANGELOG.md
   check "V7 plugin version" grep -q '"version": "0.2.0"' .claude-plugin/plugin.json
+  # Final review fixes (0.2.0)
+  check "G1 init offers the section whatever the version" grep -q "whatever the \`kit_version\`" skills/design-init/SKILL.md
+  check "G1 init records a declined section" grep -q "Design and code section declined" skills/design-init/SKILL.md
+  check "G1 status honours a declined section" grep -q "Design and code section declined" skills/design-status/SKILL.md
+  for f in skills/design-init/boundary-snippet.md examples/lantern-keeper/CLAUDE.md docs/configuration.md; do
+    check "G2 $f: no unapproved GDD open item" bash -c "! grep -q 'open item in the main design document' $f"
+  done
+  check "G3 spec logs settled or changed rules" grep -q "settles or changes" skills/design-spec/SKILL.md
+  check "G4 docs: build-session exception to 'nothing written'" grep -q "build sessions" docs/getting-started.md
+  check "G4 docs: re-run init mentions the upgrade" grep -q "0.2.0" docs/getting-started.md
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

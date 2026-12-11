@@ -22,7 +22,7 @@ File paths are relative to your `design_dir`. Every write is shown first and hap
 Sets up the project, or changes its settings.
 
 - **First run:** finds existing design docs, asks about the game, picks add-ons, drafts the status table from evidence, and writes the config. It also offers to create the main doc and to add a "Design and code" section to `CLAUDE.md`.
-- **Later runs:** shows the current settings and changes only the frontmatter. The status table and change log are kept, and one change-log line is added.
+- **Later runs:** offers the 0.2.0 upgrade first if the project needs it (version and `CLAUDE.md` section). Then it shows the current settings and changes only the frontmatter. The status table and change log are kept, and one change-log line is added.
 
 ```
 /game-design-kit:design-init
@@ -106,7 +106,7 @@ Stage 7. Writes a feature spec with rules, a numbers table (baseline, tuning ran
 /game-design-kit:design-spec oil refills
 ```
 
-Rules the spec settles that the main doc doesn't state yet are logged as Accepted in `decisions.md`, citing the spec.
+Rules the spec settles or changes relative to the main doc are logged as Accepted in `decisions.md`, citing the spec.
 
 It ends by reporting whether the spec can be marked **Ready for dev**. That needs precise rules, no `TBD`, edge cases covered, no Unresolved questions, and the feature either tested or the risk accepted. If any of these fail, it lists what's missing.
 
