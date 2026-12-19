@@ -57,7 +57,7 @@ Run `design-loop`, with or without a focus (`first session`, `meta` or a loop id
 
 Each loop must end in a reward or a change of state, and each must serve at least one pillar.
 
-It also plans the **first session**: when play starts, the order mechanics are taught (one at a time), what is held back until later, the first win, and where players are likely to quit. The start time comes from each platform in your config, as a suggested default: on mobile, about 10 seconds to first play; on desktop, a minute or two. With `f2p` or `premium` on, it also asks when money first appears or what the first hour gives, and runs that add-on's check. Check each candidate mechanic with `design-mechanic` as it comes up.
+It also plans the **first session**: when play starts, the order mechanics are taught (one at a time), what is held back until later, the first win, and where players are likely to quit. The start time comes from each platform in your config, as a suggested default (a Hypothesis, never a gate failure): on mobile, about 10 seconds to first play; on desktop, a minute or two. With `f2p` or `premium` on, it also asks when money first appears or what the first hour gives, and runs that add-on's check. Check each candidate mechanic with `design-mechanic` as it comes up.
 
 Gate: all three loop levels are described, each ending in a reward or change of state; each loop serves at least one pillar; the first session is planned (when play starts, one new mechanic at a time, the first win).
 

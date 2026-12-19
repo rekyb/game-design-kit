@@ -47,6 +47,8 @@ If the table in your config is out of date, it shows the changed rows before/aft
 
 It also reports the decision log: `Decision log: N Pending, M Accepted not in GDD`. This is ranked P1 when a Pending row breaks a pillar. It flags a project whose build sessions aren't logging (`kit_version` below 0.2.0, or no "Design and code" section in `CLAUDE.md`) as P1, with `design-init` as the fix.
 
+With `board: on`, the report also shows the full path of `.design-board/board.html`.
+
 A project below 0.3.0 is flagged as a P3 gap with `design-init` as the fix, since nothing breaks without the upgrade. The Core loop stage is saved by `design-loop`, not by status.
 
 ## design-concept
