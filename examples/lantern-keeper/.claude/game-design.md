@@ -1,11 +1,13 @@
 ---
-kit_version: 0.2.0
+kit_version: 0.3.0
 game: Lantern Keeper
 design_dir: design/
 main_doc: design/gdd.md
 build_check: ""
 new_page_rule: ""
 strictness: standard
+platforms: [desktop, mobile]
+board: off
 addons: [economy]
 ---
 # Design status

@@ -3,7 +3,7 @@ name: design-playtest
 description: "Turn raw playtest notes into a report: observed versus said, ranked issues traced through MDA, and single-change fixes."
 argument-hint: "<raw notes or a file path>"
 disable-model-invocation: true
-allowed-tools: Read
+allowed-tools: Read, Edit(.design-board/**)
 ---
 
 # Write up a playtest (stage 6)
@@ -23,11 +23,12 @@ Notes or file path: $ARGUMENTS
 
 - Find the question the playtest set out to answer. If the notes do not say, ask, with a suggested default.
 - Split the notes into **Observed** (what testers did) and **Said** (what testers said). If a note is unclear, put it under Said.
+- Analytics data (funnels, drop-off, session length) may come with the notes or alone. Put it under Observed, marked `(data)`.
 - Count how many testers hit each problem.
 
 ## 3. Rank and trace the issues
 
-- Rank each issue P1–P3 using the method's Labels section.
+- Rank each issue P1–P3 using the method's Labels section. An issue backed only by `(data)` is at most P2 until a watched session confirms why.
 - Trace each issue backwards, A → D → M: which feeling, caused by which behaviour, caused by which rule. Give each trace an evidence label; a trace not seen directly is Inferred.
 
 ## 4. Propose fixes

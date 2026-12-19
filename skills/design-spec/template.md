@@ -18,9 +18,17 @@
 
 <What happens at limits, at zero, at the same moment as other rules, and when the player does something unexpected.>
 
-## What the player sees
+## Feedback
 
-<What the player sees, hears and touches that tells them this rule exists and what it is doing.>
+<One line on how the rule shows itself to the player.>
+
+| Player action | Visual | Audio | Touch / haptic | Feeling |
+|---|---|---|---|---|
+| <action from Rules> | <what they see> | <what they hear> | <what they feel, or n/a> | <the feeling it should give> |
+
+## Analytics
+
+<Events to log, one success metric, and the drop-off question it answers. Or "None: <reason>".>
 
 ## Open questions
 

@@ -11,7 +11,7 @@ The stages are not a one-way line. A playtest that sends you back to your pillar
 | 1 | Concept | What is this game, in one breath? | `design-concept` | `design/concept.md` |
 | 2 | Pillars | What experience do we promise, and not promise? | `design-pillars` | `design/pillars.md` |
 | 3 | Research | What exists, and what do we borrow or avoid? | conversation | `design/research.md` |
-| 4 | Core loop | What does the player do again and again? | conversation, plus `design-mechanic` | `design/core-loop.md` |
+| 4 | Core loop | What does the player do again and again? | `design-loop`, plus `design-mechanic` | `design/core-loop.md` |
 | 5 | Prototype | Do these rules create the play we want? | conversation, plus `design-mechanic` | `design/prototypes/<date>-<topic>.md` |
 | 6 | Playtest | Do players feel what we intended? | `design-playtest` | `design/playtests/<date>-<topic>.md` |
 | 7 | Specs | Exactly how does each rule work? | `design-spec` | `design/specs/<feature>.md` |
@@ -22,6 +22,8 @@ The stages are not a one-way line. A playtest that sends you back to your pillar
 Paths assume the default `design_dir` of `design/`. All commands start with `/game-design-kit:`.
 
 `design-status` runs alongside every stage. Run it at the start of a session, and again whenever you're unsure what comes next.
+
+With `board: on`, a live board shows each step, sketches and open options. See [Getting started](getting-started.md#5-open-the-board-optional).
 
 ## Stage by stage
 
@@ -45,15 +47,19 @@ There's no command for this stage yet. Talk it through with Claude, then ask `de
 
 Cover at least 3 reference games. For each, note what to borrow or avoid and which pillar that note serves. Finish by stating how your game differs from all of them.
 
-### 4. Core loop (conversation)
+### 4. Core loop
 
-Describe what the player does at three scales:
+Run `design-loop`, with or without a focus (`first session`, `meta` or a loop idea). It describes what the player does at three scales:
 
 - **Moment:** seconds. In Lantern Keeper: move, refill a lantern, watch the fog advance.
 - **Session:** one level or match. Survive one night.
 - **Meta:** between sessions. What carries over from night to night.
 
-Each loop must end in a reward or a change of state, and each must serve at least one pillar. Check every candidate mechanic with `design-mechanic` as it comes up. Save the result to `design/core-loop.md` through `design-status`.
+Each loop must end in a reward or a change of state, and each must serve at least one pillar.
+
+It also plans the **first session**: when play starts, the order mechanics are taught (one at a time), what is held back until later, the first win, and where players are likely to quit. The start time comes from each platform in your config, as a suggested default (a Hypothesis, never a gate failure): on mobile, about 10 seconds to first play; on desktop, a minute or two. With `f2p` or `premium` on, it also asks when money first appears or what the first hour gives, and runs that add-on's check. Check each candidate mechanic with `design-mechanic` as it comes up.
+
+Gate: all three loop levels are described, each ending in a reward or change of state; each loop serves at least one pillar; the first session is planned (when play starts, one new mechanic at a time, the first win).
 
 ### 5. Prototype (conversation)
 
@@ -71,13 +77,13 @@ Run `design-playtest` with your raw notes, or with a path to a notes file. The k
 - proposes at most 3 single-rule fixes
 - compares the result with the feeling you intended
 
-You'll get the most out of it if you write notes as you watch, with timestamps, and quote testers word for word.
+You'll get the most out of it if you write notes as you watch, with timestamps, and quote testers word for word. Analytics data (funnels, drop-off) can go in too: it counts as Observed, marked `(data)`, and shows where players stop, not why.
 
 Gate: what testers did is recorded apart from what they said, issues are ranked P1–P3, and the result is compared with the intended feeling.
 
 ### 7. Specs
 
-Run `design-spec <feature>` once for each core feature. Every number goes in a table with a baseline, a tuning range and a source. Unknown values stay `TBD`. Edge cases are asked about one by one. The kit then tells you whether the spec is **Ready for dev**, and if not, what's missing.
+Run `design-spec <feature>` once for each core feature. Every number goes in a table with a baseline, a tuning range and a source. Unknown values stay `TBD`. Edge cases are asked about one by one. Each rule gets a Feedback row (what the player sees, hears and feels) and the spec names the analytics events and one success metric. The kit then tells you whether the spec is **Ready for dev**, and if not, what's missing.
 
 Gate: every core feature has a spec, every number has a tuning range, and open questions are listed rather than hidden.
 

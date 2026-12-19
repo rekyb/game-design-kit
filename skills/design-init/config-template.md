@@ -1,12 +1,14 @@
 ---
-kit_version: 0.2.0
+kit_version: 0.3.0
 game: <game name>
 design_dir: design/
 main_doc: design/gdd.md
 build_check: ""            # optional shell command, e.g. mkdocs build --strict
 new_page_rule: ""          # optional, e.g. "add the page to nav: in mkdocs.yml"
 strictness: standard       # light | standard | strict
-addons: []                 # any of: story-art, multiplayer, economy, f2p, mastery
+platforms: []              # any of: mobile, desktop. Empty = no platform advice
+board: off                 # on | off. on = kit commands keep .design-board/ up to date
+addons: []                 # any of: story-art, multiplayer, economy, f2p, premium, mastery
 ---
 # Design status
 

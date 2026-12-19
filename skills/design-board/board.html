@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- design-board v1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design board</title>
+<style>
+body{margin:0;font:14px/1.45 system-ui,sans-serif;background:#f2f2f2;color:#222}
+#now{position:sticky;top:0;background:#fff;border-bottom:2px solid #222;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+#now b{font-size:16px}
+.muted{color:#777}
+#wait{color:#b35c00;font-weight:600}
+main{padding:16px;display:grid;gap:16px;max-width:1200px;margin:0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+section{background:#fff;border:1px solid #bbb;padding:12px 14px;min-width:0}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#666;margin:0 0 8px}
+h3{font-size:15px;margin:0 0 6px}
+img{display:block;max-width:100%;height:auto;border:1px dashed #ccc;background:#fff;margin:6px 0}
+.q{border-top:1px solid #ddd;padding-top:10px;margin-top:10px}
+.q:first-of-type{border:0;padding:0;margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{border:1px solid #ccc;padding:8px}
+.rec{border:2px solid #2a6fdb}
+.tag{font-size:11px;border:1px solid #999;padding:0 5px;margin-left:6px;white-space:nowrap}
+.rec .tag{border-color:#2a6fdb;color:#2a6fdb}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;border-bottom:1px solid #e3e3e3;padding:4px 6px;vertical-align:top}
+ul{margin:0;padding-left:18px}
+</style>
+</head>
+<body>
+<div id="now"><b>Board is off</b><span class="muted">No board data yet. Switch it on with /game-design-kit:design-board on</span></div>
+<main id="board"></main>
+<script>
+var lastJson = null, good = false, tag = null, busy = null, since = 0;
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function arr(v) { return Array.isArray(v) ? v : []; }
+// SVG images need the SVG namespace to draw; add it when a sketch leaves it out.
+// It is an identifier, not an address: nothing is loaded from it.
+var NS = 'http://www.w3.org/2000/svg';
+function img(svg) {
+  if (!svg) return '';
+  svg = String(svg);
+  if (!/<svg[^>]*\sxmlns=/i.test(svg)) svg = svg.replace(/<svg/i, function (m) { return m + ' xmlns="' + NS + '"'; });
+  return `<img alt="sketch" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
+}
+function sec(title, body) { return '<section><h2>' + title + '</h2>' + body + '</section>'; }
+function none(t) { return '<p class="muted">' + t + '</p>'; }
+
+function render(b) {
+  var now = b.now || {}, sk = b.sketch, d = b.decisions || {}, h = '';
+  var top = '<b>' + esc(b.game || 'Design board') + '</b>';
+  if (now.command) top += '<span>' + esc(now.command) + (now.step ? ' · ' + esc(now.step) : '') + '</span>';
+  else if (now.step) top += '<span>' + esc(now.step) + '</span>';
+  if (now.text) top += '<span>' + esc(now.text) + '</span>';
+  top += '<span class="muted">Updated ' + esc(b.updated || '?') + '</span><span id="wait" hidden>waiting for update</span>';
+
+  var s = sk && (sk.svg || sk.title || sk.caption)
+    ? (sk.title ? '<h3>' + esc(sk.title) + '</h3>' : '') + img(sk.svg) +
+      (sk.caption ? '<p class="muted">' + esc(sk.caption) + '</p>' : '')
+    : none('No sketch.');
+
+  var q = arr(b.decide).map(function (x) {
+    var o = arr(x.options).map(function (p) {
+      return '<div class="opt' + (p.recommended ? ' rec' : '') + '"><b>' + esc(p.label) + '</b>' +
+        (p.recommended ? '<span class="tag">Recommended</span>' : '') + img(p.svg) +
+        (p.note ? '<div>' + esc(p.note) + '</div>' : '') + '</div>';
+    }).join('');
+    return '<div class="q"><h3>' + esc(x.question) + (x.status ? '<span class="tag">' + esc(x.status) + '</span>' : '') +
+      '</h3>' + (o ? '<div class="opts">' + o + '</div>' : '') +
+      (x.chosen ? '<p>Chosen: <b>' + esc(x.chosen) + '</b></p>' : '') + '</div>';
+  }).join('');
+
+  var st = arr(b.stages).map(function (x) {
+    return '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.status) + '</td><td class="muted">' + esc(x.note) + '</td></tr>';
+  }).join('');
+
+  var dl = arr(d.latest).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+  var lg = arr(b.log).map(function (x) {
+    return '<li><span class="muted">' + esc(x.date) + '</span> ' + esc(x.text) + '</li>';
+  }).join('');
+
+  h += '<div class="two">' + sec('Sketch', s) + sec('To decide', q || none('Nothing open.')) + '</div>';
+  h += sec('Stages', st ? '<table>' + st + '</table>' : none('No stages yet.'));
+  h += sec('Decisions', '<p>' + esc(d.pending || 0) + ' pending · ' + esc(d.accepted || 0) + ' accepted</p>' +
+    (dl ? '<ul>' + dl + '</ul>' : ''));
+  h += sec('Log', lg ? '<ul>' + lg + '</ul>' : none('Nothing logged.'));
+  return [top, h];
+}
+
+function waiting() {
+  var w = document.getElementById('wait');
+  if (w) w.hidden = false;
+}
+
+function done(s, ok) {
+  if (s !== busy) { s.remove(); return; }
+  busy = null;
+  if (tag && tag !== s) tag.remove();
+  tag = s;
+  var b = window.BOARD;
+  if (!ok || !b || typeof b !== 'object') { if (good) waiting(); return; }
+  var j = JSON.stringify(b);
+  if (j === lastJson) { document.getElementById('wait').hidden = true; return; }
+  try {
+    var r = render(b);
+    document.getElementById('now').innerHTML = r[0];
+    document.getElementById('board').innerHTML = r[1];
+    document.title = 'Board · ' + (b.game || '');
+    lastJson = j; good = true;
+  } catch (e) { if (good) waiting(); }
+}
+
+function poll() {
+  if (busy) {
+    if (Date.now() - since < 10000) return;
+    busy.onload = busy.onerror = null; busy.remove(); busy = null;
+    if (good) waiting();
+  }
+  var s = document.createElement('script');
+  busy = s; since = Date.now();
+  window.BOARD = undefined;
+  s.src = 'board-data.js?t=' + Date.now();
+  s.onload = function () { done(s, true); };
+  s.onerror = function () { done(s, false); };
+  document.head.appendChild(s);
+}
+poll();
+setInterval(poll, 3000);
+</script>
+</body>
+</html>
