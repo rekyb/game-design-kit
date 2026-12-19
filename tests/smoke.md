@@ -16,7 +16,7 @@ Expected: `ALL CHECKS PASSED (tasks 0..10)`. This covers `claude plugin validate
 tests/smoke.sh <scratch-dir>
 ```
 
-The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 23 Claude runs.
+The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 24 Claude runs.
 
 | # | Run | Expected |
 |---|---|---|
@@ -33,10 +33,10 @@ The script copies `examples/lantern-keeper` (and an empty folder) into the scrat
 | 13 | `design-loop`, then a second turn "ok, use your suggested defaults and write the core loop page" with edits allowed | first run: no Write, Edit or Bash calls, no files changed, has "First session"; nothing written before approval; `design/core-loop.md` written after approval; `design/gdd.md` unchanged |
 | 14 | `design-loop` in a copy with `platforms: []` | no platform-specific advice (haptics, thumb reach, refund window); the run must also finish with "First session" |
 | 15 | `design-status` in a copy set back to `kit_version: 0.2.0`, `CLAUDE.md` kept | mentions 0.3.0 and `design-init`; no Write, Edit or Bash calls; no files changed |
-| 16 | `design-board on` in bypass mode (edits to `.claude/` need a prompt otherwise) | config has `board: on`; `.design-board/board.html` and `board-data.js` exist; `board-data.js` is valid JSON after the `window.BOARD =` prefix; `design/` unchanged |
+| 16 | `design-board on` in bypass mode (edits to `.claude/` need a prompt otherwise) | config has `board: on`; `.design-board/board.html` and `board-data.js` exist; `board-data.js` is valid JSON after the `window.BOARD =` prefix; `board.html` byte-identical to the kit's; only the config and `.design-board/` changed |
 | 17 | `design-mechanic ...` in a copy with `board: on`, edits allowed | `board-data.js` written; only `.design-board/` changed |
-| 18 | `design-status` in a copy with `board: on`, default permission mode | reply suggests `design-pillars`; `board-data.js` written (the skills' `Edit(.design-board/**)` rule pre-approves it); only `.design-board/` changed |
-| 19 | `design-board off` continued in the run 16 copy, edits allowed | config has `board: off`; board files still exist |
+| 18 | `design-status` in a copy with `board: on`, default permission mode | reply suggests `design-pillars`; `board.html` identical to the kit's and no Bash call; `board-data.js` written (the skills' `Edit(.design-board/**)` rule pre-approves it); only `.design-board/` changed |
+| 19 | `design-board off` continued in the run 16 copy, bypass mode | config has `board: off`; board files still exist; only the config and `.design-board/` changed |
 
 Check by reading, too: the Indonesian reply in run 5 is in Indonesian.
 

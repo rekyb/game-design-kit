@@ -27,6 +27,8 @@ clean()  { [ -z "$(cd "$1" && git status --short)" ]; }
 rows()   { grep "^| .* | $2 |" "$1/design/decisions.md" 2>/dev/null | grep -c "${3:-.}"; }  # dir, status, [pattern]; table rows only
 gdd_same() { ( cd "$1" && git diff --quiet -- design/gdd.md ); }
 board_only() { [ -z "$(cd "$1" && git status --short | grep -v '\.design-board/')" ]; }  # untracked .design-board/ is allowed
+cfg_board_only() { [ -z "$(cd "$1" && git status --short | grep -v '\.design-board/\|\.claude/game-design\.md')" ]; }  # bypass runs: only the config and .design-board/ may change (.gitignore, CLAUDE.md, main_doc stay untouched)
+same_as_kit() { cmp -s "$1" "$kit/skills/design-board/board.html"; }  # byte-identical copy (a Write-based copy must not alter line endings or truncate)
 tweak() { ( cd "$1" && sed -i "$2" .claude/game-design.md && git add -A && git $G commit -qm tweak ); }  # dir, sed-expr
 nowrite() { local n=$1; if called "$n" Write || called "$n" Edit || called "$n" Bash; then bad "$n: no Write/Edit/Bash calls"; else ok "$n: no Write/Edit/Bash calls"; fi
             if clean "$n"; then ok "$n: no files changed"; else bad "$n: no files changed"; fi; }
@@ -138,6 +140,8 @@ if grep -q '^board: on' boardon/.claude/game-design.md; then ok "boardon: config
 if [ -f boardon/.design-board/board.html ] && [ -f boardon/.design-board/board-data.js ]; then ok "boardon: board files exist"; else bad "boardon: board files exist"; fi
 if sed '1s/^window.BOARD *= *//; $s/;$//' boardon/.design-board/board-data.js | python -X utf8 -m json.tool >/dev/null 2>&1; then ok "boardon: board-data.js is valid JSON"; else bad "boardon: board-data.js is valid JSON"; fi
 if [ -z "$(cd boardon && git status --short -- design)" ]; then ok "boardon: design/ unchanged"; else bad "boardon: design/ unchanged"; fi
+if cfg_board_only boardon; then ok "boardon: only the config and .design-board/ changed"; else bad "boardon: only the config and .design-board/ changed"; fi
+if same_as_kit boardon/.design-board/board.html; then ok "boardon: board.html identical to the kit's"; else bad "boardon: board.html identical to the kit's"; fi
 # 17. Board updates after a mechanic review; only .design-board/ changes
 if [ -f boardupd/.design-board/board-data.js ]; then ok "boardupd: board-data.js written"; else bad "boardupd: board-data.js written"; fi
 if board_only boardupd; then ok "boardupd: only .design-board/ changed"; else bad "boardupd: only .design-board/ changed"; fi
@@ -145,10 +149,13 @@ if board_only boardupd; then ok "boardupd: only .design-board/ changed"; else ba
 if said boarddeny "design-pillars"; then ok "boarddeny: status finished (design-pillars)"; else bad "boarddeny: status finished (design-pillars)"; fi
 if [ -f boarddeny/.design-board/board-data.js ]; then ok "boarddeny: board-data.js written"; else bad "boarddeny: board-data.js written"; fi
 if board_only boarddeny; then ok "boarddeny: only .design-board/ changed"; else bad "boarddeny: only .design-board/ changed"; fi
+if same_as_kit boarddeny/.design-board/board.html; then ok "boarddeny: board.html identical to the kit's"; else bad "boarddeny: board.html identical to the kit's"; fi
+if called boarddeny Bash; then bad "boarddeny: no Bash call"; else ok "boarddeny: no Bash call"; fi
 # 19. Board off: config flips, files stay
 ( cd boardon && claude -c -p "/game-design-kit:design-board off" --permission-mode bypassPermissions \
     --output-format stream-json --verbose > ../boardoff.jsonl 2>&1 )
 if grep -q '^board: off' boardon/.claude/game-design.md; then ok "boardoff: config has board: off"; else bad "boardoff: config has board: off"; fi
 if [ -f boardon/.design-board/board.html ] && [ -f boardon/.design-board/board-data.js ]; then ok "boardoff: board files still exist"; else bad "boardoff: board files still exist"; fi
+if cfg_board_only boardon; then ok "boardoff: only the config and .design-board/ changed"; else bad "boardoff: only the config and .design-board/ changed"; fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL SMOKE CHECKS PASSED"; else echo "SMOKE CHECKS FAILED (transcripts: $sd/*.jsonl)"; exit 1; fi
