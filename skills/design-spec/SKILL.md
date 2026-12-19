@@ -62,4 +62,4 @@ Report whether the spec can be marked **Ready for dev**:
 - no open question is Unresolved;
 - the feature has been prototyped or playtested, or the user accepts the risk.
 
-List what fails, ranked P1–P3. Set `## Status` to the highest status the spec actually meets. Then propose the Specs row update in `.claude/game-design.md` and a change-log line; apply after approval.
+List what fails, ranked P1–P3. Set `## Status` to the highest status the spec actually meets, except that a spec already marked Ready for dev keeps it: list the new gate items it fails (Feedback rows, Analytics) as P3 gaps instead. Then propose the Specs row update in `.claude/game-design.md` and a change-log line; apply after approval.

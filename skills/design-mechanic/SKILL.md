@@ -14,7 +14,7 @@ Mechanic idea: $ARGUMENTS
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/references/method.md`.
 2. Read `.claude/game-design.md` in the project root. If it does not exist, stop: tell the user to run `/game-design-kit:design-init` first, and write nothing.
-3. Read `${CLAUDE_PLUGIN_ROOT}/references/core/flow.md` and `${CLAUDE_PLUGIN_ROOT}/references/core/sdt.md`.
+3. Read `${CLAUDE_PLUGIN_ROOT}/references/core/flow.md` and `${CLAUDE_PLUGIN_ROOT}/references/core/sdt.md`. For each platform listed in `platforms`, read `${CLAUDE_PLUGIN_ROOT}/references/platforms/<platform>.md`. Read no unlisted platform file.
 4. For each add-on listed in `addons`, read `${CLAUDE_PLUGIN_ROOT}/references/addons/<addon>.md`. Read no add-on file that is not listed, and do not bring up its frameworks (for example, no player types in a game without the `multiplayer` add-on).
 5. Read `<design_dir>pillars.md` if it exists, and `main_doc`.
 6. Reply in the user's language. Keep the section labels below in English; write their content in the user's language.
@@ -33,7 +33,7 @@ Write the reply in chat only. Write no files unless the user asks.
 4. **Core checks:**
    - Flow: does challenge track skill, or does this push players toward anxiety or boredom?
    - SDT: what it does for competence, autonomy and relatedness.
-   - Platform fit (only when `platforms` is set; read `${CLAUDE_PLUGIN_ROOT}/references/platforms/<platform>.md` for each listed platform): one line per listed platform on input, session length and feedback channels.
+   - Platform fit (only when `platforms` is set): one line per listed platform on input, session length and feedback channels; session-length or timing targets are Hypothesis.
 5. **Add-on checks:** one short check per add-on listed in `addons`, using the questions from its reference file. For `f2p`, run the full dark-pattern check; for `premium`, run the Fair-value check. If `addons` is empty, write "No add-ons enabled."
 6. **Pillar fit:** for each pillar, supports / neutral / works against, with one line why. If there is no `pillars.md`, use the principles in `main_doc` and say that pillars are not written yet.
 7. **Clashes:** conflicts with rules already in `main_doc`, citing the section. Write "None found" if there are none.

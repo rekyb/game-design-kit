@@ -226,7 +226,7 @@ if [ "$last" -ge 11 ]; then
   check "W5 mechanic: platform fit" grep -q "Platform fit" skills/design-mechanic/SKILL.md
   check "W5 mechanic: fair-value" grep -q "Fair-value" skills/design-mechanic/SKILL.md
   check "W5 concept: 5-second test" grep -qi "5 seconds" skills/design-concept/SKILL.md
-  check "W5 concept: points to init for platforms" grep -q "design-init" skills/design-concept/SKILL.md
+  check "W5 concept: points to init for platforms" grep -q "suggesting \`/game-design-kit:design-init\` to set \`platforms\`" skills/design-concept/SKILL.md
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi
