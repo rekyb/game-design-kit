@@ -121,8 +121,8 @@ if [ "$last" -ge 10 ]; then
   le "V2 snippet <= 30 lines" "$(lines $sn)" 30
   check "V2 init writes 0.2.0" grep -q "kit_version: 0.2.0" skills/design-init/SKILL.md
   check "V2 init upgrades below 0.2.0" grep -q "below \`0.2.0\`" skills/design-init/SKILL.md
-  check "V2 template is 0.2.0" grep -qx "kit_version: 0.2.0" skills/design-init/config-template.md
-  check "V2 fixture is 0.2.0" grep -qx "kit_version: 0.2.0" examples/lantern-keeper/.claude/game-design.md
+  check "V2 template is 0.3.0" grep -qx "kit_version: 0.3.0" skills/design-init/config-template.md
+  check "V2 fixture is 0.3.0" grep -qx "kit_version: 0.3.0" examples/lantern-keeper/.claude/game-design.md
   check "V2 fixture CLAUDE.md has the log rule" grep -q "design/decisions.md" examples/lantern-keeper/CLAUDE.md
   for s in Pending Accepted Dropped "In GDD"; do check "V2 fixture log has $s" grep -q "| $s |" examples/lantern-keeper/design/decisions.md; done
   skill_checks V3 design-sync
@@ -188,6 +188,18 @@ if [ "$last" -ge 11 ]; then
   check "W2 premium: refund source" grep -qi "at time of writing" $f
   check "W2 f2p: notification pressure" grep -q "Notification pressure" references/addons/f2p.md
   check "W2 f2p: timing" grep -qi "first-session win" references/addons/f2p.md
+  # Task 4: config, design-init, example
+  t=skills/design-init/config-template.md; i=skills/design-init/SKILL.md; x=examples/lantern-keeper/.claude/game-design.md
+  for k in platforms board; do check "W3 template has key $k" grep -q "^$k:" $t; done
+  check "W3 template lists premium" grep -q "premium" $t
+  check "W3 init writes 0.3.0" grep -q "kit_version: 0.3.0" $i
+  check "W3 init upgrades below 0.3.0" grep -q "below \`0.3.0\`" $i
+  check "W3 init asks platforms" grep -qi "mobile, desktop or both" $i
+  check "W3 init asks how players pay" grep -qi "paid up front" $i
+  check "W3 init asks about the board" grep -qi "live design board" $i
+  check "W3 init only adds add-ons on upgrade" grep -qi "only if the user explicitly asks" $i
+  check "W3 fixture platforms" grep -qx "platforms: \[desktop, mobile\]" $x
+  check "W3 fixture board off" grep -qx "board: off" $x
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi
