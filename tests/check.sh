@@ -175,6 +175,19 @@ if [ "$last" -ge 11 ]; then
   check "W1 method: data evidence" grep -q "(data)" $m
   check "W1 method: stage 4 first session" grep -q "first-session plan" $m
   check "W1 method: design-loop writes the log" grep -q "design-loop" $m
+  # Task 3: platform references, premium, f2p additions
+  for p in mobile desktop; do f=references/platforms/$p.md
+    eq "W2 $p has 4 sections" "$(heads $f)" 4; le "W2 $p <= 80 lines" "$(lines $f)" 80
+    for s in "First session" "Sessions" "Input and feedback" "Watch out"; do check "W2 $p: $s" grep -q "^## $s" $f; done
+  done
+  check "W2 mobile: haptics" grep -qi "haptic" references/platforms/mobile.md
+  check "W2 desktop: no haptics" bash -c "! grep -qi haptic references/platforms/desktop.md"
+  f=references/addons/premium.md
+  eq "W2 premium has 5 sections" "$(heads $f)" 5; le "W2 premium <= 80 lines" "$(lines $f)" 80
+  check "W2 premium: fair-value check" grep -q "^## Fair-value check" $f
+  check "W2 premium: refund source" grep -qi "at time of writing" $f
+  check "W2 f2p: notification pressure" grep -q "Notification pressure" references/addons/f2p.md
+  check "W2 f2p: timing" grep -qi "first-session win" references/addons/f2p.md
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

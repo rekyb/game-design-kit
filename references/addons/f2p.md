@@ -22,6 +22,9 @@ The tools:
 
 - If players do not do something, is the problem motivation, ability or prompt?
 - Where does the game use loss, and is that pain deliberate and fair?
+- When do the first ad and the shop appear, compared with the first-session win?
+- Are ads opt-in rewards the player chooses, or interruptions?
+- What does a player who never pays still get?
 - Does this help the player enjoy the game, or only make them pay or play more than they want?
 
 ## Watch out
@@ -37,3 +40,4 @@ Answer yes or no for the feature. Any "yes" is a P1 finding unless the user acce
 3. **Streak pressure:** does breaking a daily streak punish the player enough that they play when they do not want to?
 4. **Hidden real-money cost:** is the real-money price obscured, for example behind a premium currency or odd bundle sizes?
 5. **Pay to skip frustration:** is frustration added on purpose so that paying to skip it looks attractive?
+6. **Notification pressure:** do return prompts (push notifications, emails) come more often than the player chose, or can they not be turned off easily?
