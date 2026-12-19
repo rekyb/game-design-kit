@@ -33,7 +33,8 @@ Write the reply in chat only. Write no files unless the user asks.
 4. **Core checks:**
    - Flow: does challenge track skill, or does this push players toward anxiety or boredom?
    - SDT: what it does for competence, autonomy and relatedness.
-5. **Add-on checks:** one short check per add-on listed in `addons`, using the questions from its reference file. For `f2p`, run the full dark-pattern check. If `addons` is empty, write "No add-ons enabled."
+   - Platform fit (only when `platforms` is set; read `${CLAUDE_PLUGIN_ROOT}/references/platforms/<platform>.md` for each listed platform): one line per listed platform on input, session length and feedback channels.
+5. **Add-on checks:** one short check per add-on listed in `addons`, using the questions from its reference file. For `f2p`, run the full dark-pattern check; for `premium`, run the Fair-value check. If `addons` is empty, write "No add-ons enabled."
 6. **Pillar fit:** for each pillar, supports / neutral / works against, with one line why. If there is no `pillars.md`, use the principles in `main_doc` and say that pillars are not written yet.
 7. **Clashes:** conflicts with rules already in `main_doc`, citing the section. Write "None found" if there are none.
 8. **Cheapest test:** the one question a prototype should answer, and the cheapest prototype that answers it (paper, cards, spreadsheet, grey box).

@@ -78,7 +78,7 @@ if [ "$last" -ge 6 ]; then
 fi
 if [ "$last" -ge 7 ]; then
   skill_checks T7 design-spec
-  eq "T7 spec template has 7 sections" "$(heads skills/design-spec/template.md)" 7
+  eq "T7 spec template has 8 sections" "$(heads skills/design-spec/template.md)" 8
 fi
 if [ "$last" -ge 8 ]; then
   skill_checks T8 design-playtest
@@ -211,6 +211,22 @@ if [ "$last" -ge 11 ]; then
   check "W4 loop reads platforms" grep -q "references/platforms/" $s
   check "W4 loop: fair-value and dark-pattern" bash -c "grep -q 'Fair-value' $s && grep -q 'dark-pattern' $s"
   check "W4 loop: new_page_rule only if new" grep -q "only if the file is new" $s
+  # Task 6: spec, playtest, mechanic, concept
+  st=skills/design-spec/template.md; ss=skills/design-spec/SKILL.md
+  check "W5 spec: Feedback" grep -q "^## Feedback" $st
+  check "W5 spec: Analytics" grep -q "^## Analytics" $st
+  check "W5 spec: old heading gone" bash -c "! grep -q '^## What the player sees' $st"
+  check "W5 spec: feedback table" grep -q "| Player action | Visual | Audio | Touch / haptic | Feeling |" $st
+  check "W5 spec: old specs accepted" grep -q "What the player sees" $ss
+  check "W5 spec: desktop drops haptics" grep -qi "no haptic column" $ss
+  check "W5 spec: reads platforms" grep -q "references/platforms/" $ss
+  check "W5 spec: fair-value" grep -q "Fair-value" $ss
+  check "W5 playtest: data evidence" grep -q "(data)" skills/design-playtest/SKILL.md
+  check "W5 playtest: data capped at P2" grep -qi "at most P2" skills/design-playtest/SKILL.md
+  check "W5 mechanic: platform fit" grep -q "Platform fit" skills/design-mechanic/SKILL.md
+  check "W5 mechanic: fair-value" grep -q "Fair-value" skills/design-mechanic/SKILL.md
+  check "W5 concept: 5-second test" grep -qi "5 seconds" skills/design-concept/SKILL.md
+  check "W5 concept: points to init for platforms" grep -q "design-init" skills/design-concept/SKILL.md
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

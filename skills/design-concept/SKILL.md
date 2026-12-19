@@ -29,8 +29,8 @@ Use `${CLAUDE_SKILL_DIR}/template.md`. For each section the material does not an
 
 Section guidance:
 
-- **Hook:** one or two sentences. If it takes more, offer 2–3 shorter versions with a recommendation.
-- **Player / Not for:** concrete people and play habits, not demographics alone.
+- **Hook:** one or two sentences. If it takes more, offer 2–3 shorter versions with a recommendation. Run the 5-second test: could someone see the hook in 5 seconds of play? If not, flag it P3 with a shorter-hook suggestion.
+- **Player / Not for:** concrete people and play habits, not demographics alone. Ask when and where they play. If `platforms` is empty and the answer names a device, add one line suggesting `/game-design-kit:design-init` to set `platforms`; never edit the config yourself.
 - **Feeling:** say it with MDA's kinds of fun (method, MDA section). Recommend 1–3; if the user names more, ask which lead.
 - **References:** optional; ask once, accept "none".
 - **Open questions:** anything undecided, with a decision label.
