@@ -227,6 +227,13 @@ if [ "$last" -ge 11 ]; then
   check "W5 mechanic: fair-value" grep -q "Fair-value" skills/design-mechanic/SKILL.md
   check "W5 concept: 5-second test" grep -qi "5 seconds" skills/design-concept/SKILL.md
   check "W5 concept: points to init for platforms" grep -q "suggesting \`/game-design-kit:design-init\` to set \`platforms\`" skills/design-concept/SKILL.md
+  # Task 7: design-status
+  f=skills/design-status/SKILL.md
+  check "W6 status: core loop -> design-loop" grep -q "Core loop → \`/game-design-kit:design-loop\`" $f
+  check "W6 status: 0.3.0 gap" grep -q "below \`0.3.0\`" $f
+  check "W6 status: new-gate gaps are P2" grep -qi "not as a stage downgrade\|not a downgrade" $f
+  check "W6 status: board path when on" grep -q ".design-board/board.html" $f
+  check "W6 status: still 15 lines" grep -q "15 lines or fewer" $f
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

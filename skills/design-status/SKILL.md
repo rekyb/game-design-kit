@@ -39,9 +39,12 @@ If the argument names a stage, check that stage in full, whatever the strictness
 Keep the report to 15 lines or fewer:
 
 1. **Current stage:** the first stage that is not Done, with its question from the method.
-2. **Gaps:** missing gate items, ranked P1–P3, each with the smallest fix. Two more gaps join this list:
+2. **Gaps:** missing gate items, ranked P1–P3, each with the smallest fix. Three more gaps join this list:
    - **Upgrade gap:** if the config's `kit_version` is below `0.2.0`, or `CLAUDE.md` has no `## Design and code` section that mentions `decisions.md` and the config's change log has no "Design and code section declined" line, add a P1: "build sessions aren't logging decisions", fix: `/game-design-kit:design-init`.
+   - **0.3.0 upgrade gap:** if the config's `kit_version` is below `0.3.0`, add a P3: "platform advice not set up", fix: `/game-design-kit:design-init`. The 0.2.0 P1 rule above stays.
    - **Decision log lag:** if the log has Pending or Accepted rows, add one line `Decision log: N Pending, M Accepted not in GDD`, plus `, K pillar warnings` when K Pending rows carry a ✗. Rank it P1 if K is above 0, else P2. Leave it out if there is no log or both counts are 0.
+
+   A stage marked Done before the upgrade that fails only a new 0.3.0 gate item (for example, Core loop without a first-session plan) is reported as a P2 gap pointing to `/game-design-kit:design-loop first session`, not as a stage downgrade. Its status changes only if the user approves it (section 5).
 3. **Next step:** one action for the highest-ranked gap (on a tie, the stage gap comes first), naming the command that helps:
    - Upgrade gap → `/game-design-kit:design-init`
    - Decision log lag → `/game-design-kit:design-sync`
@@ -50,9 +53,12 @@ Keep the report to 15 lines or fewer:
    - Prototype ideas, single mechanics → `/game-design-kit:design-mechanic`
    - Playtest → `/game-design-kit:design-playtest`
    - Specs → `/game-design-kit:design-spec`
-   - Research, Core loop, Prototype results, Scope or Handoff → "conversation": there is no command for these stages yet. Give 2–3 guiding questions for that stage, drawn from its question and gate.
+   - Core loop → `/game-design-kit:design-loop`
+   - Research, Prototype results, Scope or Handoff → "conversation": there is no command for these stages yet. Give 2–3 guiding questions for that stage, drawn from its question and gate.
 
-When a conversation stage has been worked through, offer to save its deliverable so the gate can be checked later: Research → `<design_dir>research.md`, Core loop → `<design_dir>core-loop.md`, Prototype → `<design_dir>prototypes/YYYY-MM-DD-<topic>.md`, Scope → `<design_dir>scope.md`, Handoff → `<design_dir>handoff.md`. Show the draft and write it only after approval, following the method's Writing files section. This is the one case where this command writes a page.
+When a conversation stage has been worked through, offer to save its deliverable so the gate can be checked later: Research → `<design_dir>research.md`, Prototype → `<design_dir>prototypes/YYYY-MM-DD-<topic>.md`, Scope → `<design_dir>scope.md`, Handoff → `<design_dir>handoff.md`. Show the draft and write it only after approval, following the method's Writing files section. This is the one case where this command writes a page. The Core loop deliverable, `<design_dir>core-loop.md`, is written by `design-loop`, not here.
+
+When `board: on` in the config, add one line to the report: the board is at `.design-board/board.html`. It counts toward the 15 lines. Do not add a gap for the board.
 
 Otherwise this command only reads and reports: do not run `build_check` and do not edit any page.
 
