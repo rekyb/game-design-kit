@@ -83,7 +83,7 @@ Result 2026-12-19: ✓ all five steps, in headless Chrome from `file://`, driven
 
 - Full runs of `tests/smoke.sh` (the board and loop runs are new):
   - Run 1: 63 of 69 checks passed.
-  - Run 2, after the first fixes: 62 of 70.
+  - Run 2, after the first fixes: 62 of 69.
   - Run 3, after the second fixes: 68 of 69. The last failure (`upgrade3: mentions 0.3.0`) was a kit wording gap, fixed afterwards and confirmed by 3 targeted re-runs of that run (3 of 3 pass, no files changed). The full script was not run a fourth time (cap of two re-runs).
 - Faults in the checks:
   - Run 8 (concept): after the answers the kit shows the draft again, and proposes a before/after for the main doc. The script needed a third turn, scoped to "write only the concept page; leave design/gdd.md exactly as it is". Without the scope, "yes, write it" also approved the GDD change, which is the method working as designed.
@@ -92,5 +92,5 @@ Result 2026-12-19: ✓ all five steps, in headless Chrome from `file://`, driven
   - Copying `board.html` used shell `cp`, which default mode denies (run 18: `boarddeny` never wrote the board). The method and the board skill now say to Read the kit file and Write identical text, since the `Edit(.design-board/**)` rule covers Write and not Bash.
   - The same run then used Glob on the kit folder, which is denied. They now say to Read the exact path (also for the version marker).
   - `design-status` in a 0.2.0 project said "kit_version 0.2.0" and pointed to `design-init` without naming 0.3.0 (run 15, once in four). The P3 line now says kit 0.3.0 adds the platform advice.
-- Flaky: run 3 (`empty`) failed once in three runs, when the model called `Bash` for `ls` in an empty project. It passed in runs 1 and 3 and no kit text asks for it; not changed. Re-run it if it fails.
+- Flaky: the `empty` run (table row 3) failed in the second full run only, when the model called `Bash` for `ls` in an empty project. It passed in the other two full runs and no kit text asks for it; not changed. Re-run it if it fails.
 - Still uncovered: the Edge and Firefox manual board check (to run before release); `design-pillars` and `design-playtest`; a project with a non-empty `build_check` or `new_page_rule`; `design-loop` with a pre-existing `core-loop.md`.
