@@ -234,6 +234,20 @@ if [ "$last" -ge 11 ]; then
   check "W6 status: new-gate gaps are P2" grep -qi "not as a stage downgrade\|not a downgrade" $f
   check "W6 status: board path when on" grep -q ".design-board/board.html" $f
   check "W6 status: still 15 lines" grep -q "15 lines or fewer" $f
+  # Task 8: design-board
+  skill_checks W7 design-board
+  h=skills/design-board/board.html; s=skills/design-board/SKILL.md
+  check "W7 page exists" test -f $h
+  check "W7 page loads board-data.js" grep -q "board-data.js" $h
+  check "W7 page: no fetch" bash -c "! grep -q 'fetch(' $h"
+  check "W7 page: no http" bash -c "! grep -qE 'https?://' $h"
+  check "W7 page: svg as image" grep -q "data:image/svg+xml" $h
+  check "W7 page: version marker" grep -q "<!-- design-board v1 -->" $h
+  check "W7 page: waiting note" grep -qi "waiting for update" $h
+  le "W7 page <= 8 KB" "$(wc -c < $h | tr -d ' ')" 8192
+  check "W7 board: on/off" bash -c "grep -q 'Board switched on' $s && grep -q 'Board switched off' $s"
+  check "W7 board: gitignore offer" grep -q ".gitignore" $s
+  check "W7 fixture has hostile svg" grep -q "<script" tests/board-fixture/board-data.js
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

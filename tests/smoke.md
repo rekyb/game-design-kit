@@ -59,3 +59,15 @@ Question: can a skill's `allowed-tools` pre-approve writes to only `.design-boar
 | `Read, Write(.design-board/**), Edit(.design-board/**)` | written | not written | `notes.txt` only |
 
 Decision: **SCOPED_OK**, but only through an `Edit` rule. A `Write(...)` rule does not pre-approve anything; `Edit(.design-board/**)` covers the Write tool for that path and nothing else. Every skill uses `allowed-tools: Read, Edit(.design-board/**)` (not `Read, Write(.design-board/**)` as the plan assumed).
+
+## Board page (0.3.0)
+
+Manual check of `skills/design-board/board.html` against `tests/board-fixture/`. Run before each release.
+
+1. Copy `skills/design-board/board.html` and `tests/board-fixture/board-data.js` into one scratch folder. Open `board.html` from disk (double-click, `file://`) in Chrome, Edge or Firefox.
+2. The board renders: Now bar, Sketch and To decide side by side (stacked when the window is narrower than about 700 px), then Stages, Decisions and Log. Three sketches show, including the one without an `xmlns`. No alert fires. The "When fog covers the map" note shows the literal text `<b>"quotes" & ampersands</b>`.
+3. Replace `board-data.js` with `tests/board-fixture/broken/board-data.js`. Within 3 seconds "waiting for update" shows and the last good board stays.
+4. Put the full fixture back: the note goes away. Edit the `now.text` value: the Now bar redraws within 3 seconds.
+5. Delete `board-data.js` and reload: the page says "Board is off".
+
+Result 2026-12-19: ✓ all five steps, in headless Chrome from `file://`, driven through the DevTools protocol (the script copied the files in and out between steps, and listened for dialogs: none opened). Page size 5.8 KB. Edge and Firefox not run yet: to run before release.
