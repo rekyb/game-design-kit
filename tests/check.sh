@@ -148,7 +148,7 @@ if [ "$last" -ge 10 ]; then
   check "V7 docs: commands has design-sync" grep -q "^## design-sync" docs/commands.md
   check "V7 docs: workflow mentions the log" grep -q "decisions.md" docs/workflow.md
   check "V7 CHANGELOG has 0.2.0" grep -q "^## 0.2.0" CHANGELOG.md
-  check "V7 plugin version" grep -q '"version": "0.2.0"' .claude-plugin/plugin.json
+  check "V7 plugin version" grep -q '"version": "0.3.0"' .claude-plugin/plugin.json
   # Final review fixes (0.2.0)
   check "G1 init offers the section whatever the version" grep -q "whatever the \`kit_version\`" skills/design-init/SKILL.md
   check "G1 init records a declined section" grep -q "Design and code section declined" skills/design-init/SKILL.md
@@ -248,6 +248,15 @@ if [ "$last" -ge 11 ]; then
   check "W7 board: on/off" bash -c "grep -q 'Board switched on' $s && grep -q 'Board switched off' $s"
   check "W7 board: gitignore offer" grep -q ".gitignore" $s
   check "W7 fixture has hostile svg" grep -q "<script" tests/board-fixture/board-data.js
+  # Docs and release (0.3.0)
+  for c in design-loop design-board; do check "W8 README lists $c" grep -q "$c" README.md; check "W8 docs: commands has $c" grep -q "^## $c" docs/commands.md; done
+  for k in platforms board premium; do check "W8 README config mentions $k" grep -q "$k" README.md; check "W8 docs config mentions $k" grep -q "$k" docs/configuration.md; done
+  check "W8 README: stage 4 has a command" bash -c "! grep -q 'Core loop), 8' README.md"
+  check "W8 docs: upgrading from 0.2.0" grep -q "Upgrading from 0.2.0" docs/configuration.md
+  check "W8 docs: workflow uses design-loop" grep -q "design-loop" docs/workflow.md
+  check "W8 docs: concepts first session" grep -q "First session" docs/concepts.md
+  check "W8 docs: opening the board" grep -q ".design-board/board.html" docs/getting-started.md
+  check "W8 CHANGELOG has 0.3.0" grep -q "^## 0.3.0" CHANGELOG.md
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

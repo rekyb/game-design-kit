@@ -2,6 +2,18 @@
 
 All notable changes to this project are listed here. Versions follow semantic versioning.
 
+## 0.3.0 - 2026-12-19
+
+- Platforms: new config key `platforms` (`mobile`, `desktop`) with a reference for each: first-session targets, sessions, and input and feedback channels. Targets are Hypothesis defaults and never fail a gate alone.
+- New add-on `premium`: a fair-value check for paid games (first hour and refunds, content and price honesty). Can be on together with `f2p`.
+- New command `design-loop`: writes the core loop at three levels and plans the first session, and checks the Core loop gate. The Core loop gate now includes the first session.
+- Feature specs gain Feedback (replacing "What the player sees") and Analytics sections.
+- `design-playtest` accepts analytics data, marked `(data)` and capped at P2 until a watched session confirms the cause.
+- `f2p` adds timing questions (when money first appears) and a notification-pressure check.
+- Priorities: P3 is now "minor"; missing feedback on a core action is at least P2.
+- New command `design-board` and a live design board: `.design-board/board.html` shows the current step, sketches, open options, stage status and recent decisions, redrawn while you work. Every skill is allowed to edit `.design-board/` without a prompt.
+- `design-init` asks about platforms, business model and the board, and upgrades 0.2.0 projects. Existing documents are not migrated; old specs keep working.
+
 ## 0.2.0 - 2026-12-11
 
 - Decision log: `<design_dir>decisions.md` records every design decision with a status (Pending, Accepted, Dropped, In GDD) and pillar marks.

@@ -43,6 +43,10 @@ Each pillar also has a **decision test**: a yes/no question to ask of any new fe
 
 What the player does again and again, at three scales: the moment (seconds), the session (one level or match), and the meta (between sessions). It's MDA's dynamics written down.
 
+## First session
+
+The first minutes a new player spends in the game. `design-loop` plans it: when play starts, the order mechanics are taught (one at a time, in play where possible), what is held back until later, the first win, and the likely quit point. Platform targets for when play starts are suggested defaults, labelled Hypothesis.
+
 ## Prototype and vertical slice
 
 - A **prototype** is the cheapest thing that answers one question, and it gets thrown away. Paper, cards, a spreadsheet or a grey box all count.
@@ -64,13 +68,17 @@ Every claim about play carries an **evidence label**:
 
 Inferred and Assumed claims about feel are also marked **Needs playtest**.
 
+Analytics data counts as Observed, marked `(data)`. It shows where players stop, not why, so an issue backed only by data is at most P2 until a watched session confirms the cause.
+
 ## Priorities
 
 Every issue or gap is ranked, and each comes with its smallest fix:
 
 - **P1:** blocks the current stage or breaks a pillar.
 - **P2:** weakens the experience. Fix it before the next stage.
-- **P3:** polish. Fix it when convenient.
+- **P3:** minor. Fix it when convenient.
+
+Missing or unclear feedback on a core player action is at least P2.
 
 ## RITE
 
@@ -79,6 +87,18 @@ Rapid Iterative Testing and Evaluation. When an issue's cause is clear and the f
 ## Players are right about the problem
 
 Testers are usually right that something is wrong, and usually wrong about how to fix it. The kit treats their suggestions as clues to the problem, not as instructions.
+
+## Feedback
+
+How a rule shows itself to the player: what they see, hear and, on mobile, feel. A spec lists it for each player action, and a missing or unclear one on a core action is at least P2. A rule the player cannot perceive might as well not exist.
+
+## Analytics evidence
+
+Numbers from play (funnels, drop-off, session length) show where players stop, not why. They are Observed evidence marked `(data)`. A spec names the events to log and one success metric. Data alone never makes an issue P1: pair it with a watched session first.
+
+## Platforms and business model
+
+The config's `platforms` (`mobile`, `desktop`) bring platform advice, such as when play should start. `f2p` and `premium` are the business-model add-ons: the dark-pattern check for free games, the fair-value check for paid ones. Both can be on.
 
 ## Spec status
 

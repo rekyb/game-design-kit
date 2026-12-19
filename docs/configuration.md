@@ -6,13 +6,15 @@ The file has three parts: YAML settings, a design status table, and a change log
 
 ```markdown
 ---
-kit_version: 0.2.0
+kit_version: 0.3.0
 game: "Lantern Keeper"
 design_dir: design/
 main_doc: design/gdd.md
 build_check: ""
 new_page_rule: ""
 strictness: standard
+platforms: [desktop, mobile]
+board: off
 addons: [economy]
 ---
 # Design status
@@ -41,6 +43,8 @@ Status values: Not started | Partial | Mostly done | Done | Ahead of stages
 | `build_check` | An optional command to run after a new page is written, such as a docs build. If empty, nothing runs. |
 | `new_page_rule` | An optional rule to apply when a page is added, such as "add the page to nav: in mkdocs.yml". If empty, nothing happens. |
 | `strictness` | `light`, `standard` or `strict`. See below. |
+| `platforms` | `mobile`, `desktop`, both, or empty (`[]`, no platform advice). See below. |
+| `board` | `on` or `off`. On: kit commands keep the live board in `.design-board/` up to date. See below. |
 | `addons` | The optional frameworks to switch on. See below. |
 
 ## Status table
@@ -76,9 +80,29 @@ Core frameworks are always on: MDA, the 9 stages, RITE playtesting, Self-Determi
 | `multiplayer` | Bartle's player types, Lazzaro's Four Keys | the game is multiplayer or social |
 | `economy` | Machinations-style resource flows, simulation | resources are earned, stored and spent |
 | `f2p` | Fogg's behaviour model, Kahneman's biases, a dark-pattern check | the game is free-to-play or a live service |
+| `premium` | A fair-value check: first hour and refunds, content and price honesty, no sold progress | the game is paid up front. Can be on together with `f2p` |
 | `mastery` | Koster's Theory of Fun | long-term replay or deep mastery is a goal |
 
 Enabled add-ons show up in `design-mechanic` (one check per add-on), `design-pillars`, `design-playtest` and `design-spec`. For example, `design-spec` runs the economy questions on any feature that moves resources.
+
+`f2p` and `premium` are the business-model add-ons, for free and paid games. When either is on, every question about money or return visits goes through its check: the dark-pattern check for `f2p`, the fair-value check for `premium`.
+
+## Platforms
+
+`platforms` lists the devices the game is for: `mobile`, `desktop` or both. Browser games count as `desktop`, or `mobile` when they are played on phones. For each listed platform the kit reads a short reference with suggested targets for the first session, notes on sessions, and the input and feedback channels to cover. The targets, such as "first play within about 10 seconds" on mobile, are labelled Hypothesis until playtests or data confirm them. They never fail a gate by themselves.
+
+Empty means no platform advice. `design-init` asks for it and defaults to both. Only `design-init` changes it.
+
+## The board
+
+`board: on` makes kit commands keep a live board up to date. The files live in `.design-board/` at the project root, not in your design folder:
+
+- `board.html`: the page. Open it by double-clicking; it redraws every few seconds. It is copied from the kit and replaced when the kit has a newer one.
+- `board-data.js`: what the page shows. Claude rewrites it after each reply that changes the step, a sketch, an option or a status.
+
+`design-init` asks whether to use the board (default yes). `/game-design-kit:design-board on` or `off` switches it later. Switching on offers once to add `.design-board/` to `.gitignore`. Switching off leaves the files in place.
+
+Every skill has `allowed-tools: Read, Edit(.design-board/**)`, so board writes don't prompt. This covers only the two board files; every other write still needs your approval. A missing `board` key means off.
 
 ## The design and code boundary
 
@@ -121,3 +145,15 @@ Accept it if code and design share a project. It's the main guard against the do
 ## Upgrading from 0.1.0
 
 Run `/game-design-kit:design-init` in the project. It offers to set `kit_version: 0.2.0` and to replace the old "Design and code" section in `CLAUDE.md` with the new one, or to add it if you turned it down before. Until you upgrade, `design-status` reports "build sessions aren't logging decisions" as P1.
+
+## Upgrading from 0.2.0
+
+Run `/game-design-kit:design-init` in the project. If `kit_version` is below `0.3.0`, it offers the 0.3.0 upgrade after any 0.2.0 step. It asks three things:
+
+- **Platforms:** `mobile`, `desktop` or both. The default comes from your concept or main doc if they name devices, otherwise both.
+- **Business model:** free, paid, both or not decided. This only adds add-ons (`f2p`, `premium`); it never removes one unless you ask.
+- **Board:** on or off, default yes.
+
+It then shows the frontmatter before/after, sets `kit_version: 0.3.0` after you approve, and adds a change-log line. The `CLAUDE.md` section does not change. If you skip the upgrade, `kit_version` stays as it was and `design-status` reports the gap as P3. Until `platforms` is answered it is empty, which means no platform advice.
+
+Nothing else is migrated. Existing specs and stage documents keep working: a spec's "What the player sees" counts as its Feedback. A stage already marked Done that fails only a new 0.3.0 gate item (for example, a Core loop without a first-session plan) is reported as a P2 gap pointing to `design-loop first session`, and its status changes only if you approve it.
