@@ -58,9 +58,9 @@ Keep the report to 15 lines or fewer:
 
 When a conversation stage has been worked through, offer to save its deliverable so the gate can be checked later: Research → `<design_dir>research.md`, Prototype → `<design_dir>prototypes/YYYY-MM-DD-<topic>.md`, Scope → `<design_dir>scope.md`, Handoff → `<design_dir>handoff.md`. Show the draft and write it only after approval, following the method's Writing files section. This is the one case where this command writes a page. The Core loop deliverable, `<design_dir>core-loop.md`, is written by `design-loop`, not here.
 
-When `board: on` in the config, add one line to the report: the board is at `.design-board/board.html`. It counts toward the 15 lines. Do not add a gap for the board.
-
 Otherwise this command only reads and reports: do not run `build_check` and do not edit any page.
+
+When `board: on` in the config, add one line to the report: the board is at the full path of `.design-board/board.html`. It counts toward the 15 lines. Do not add a gap for the board.
 
 ## 5. Update the status table
 

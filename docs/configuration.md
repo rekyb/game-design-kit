@@ -83,7 +83,7 @@ Core frameworks are always on: MDA, the 9 stages, RITE playtesting, Self-Determi
 | `premium` | A fair-value check: first hour and refunds, content and price honesty, no sold progress | the game is paid up front. Can be on together with `f2p` |
 | `mastery` | Koster's Theory of Fun | long-term replay or deep mastery is a goal |
 
-Enabled add-ons show up in `design-mechanic` (one check per add-on), `design-pillars`, `design-playtest` and `design-spec`. For example, `design-spec` runs the economy questions on any feature that moves resources.
+Enabled add-ons show up in `design-mechanic` (one check per add-on), `design-pillars`, `design-playtest`, `design-spec` and `design-loop`. For example, `design-spec` runs the economy questions on any feature that moves resources.
 
 `f2p` and `premium` are the business-model add-ons, for free and paid games. When either is on, every question about money or return visits goes through its check: the dark-pattern check for `f2p`, the fair-value check for `premium`.
 
@@ -102,7 +102,7 @@ Empty means no platform advice. `design-init` asks for it and defaults to both. 
 
 `design-init` asks whether to use the board (default yes). `/game-design-kit:design-board on` or `off` switches it later. Switching on offers once to add `.design-board/` to `.gitignore`. Switching off leaves the files in place.
 
-Every skill has `allowed-tools: Read, Edit(.design-board/**)`, so board writes don't prompt. This covers only the two board files; every other write still needs your approval. A missing `board` key means off.
+Every skill has `allowed-tools: Read, Edit(.design-board/**)`, so board writes don't prompt while a command runs. In later turns of the conversation a board write can prompt in default permission mode, so `design-init` and `design-board on` offer once to add an allow rule for `.design-board/` to `.claude/settings.local.json` (shown first, written only after a yes). The rule covers only the two board files; every other write still needs your approval. A missing `board` key means off.
 
 ## The design and code boundary
 

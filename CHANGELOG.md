@@ -11,7 +11,7 @@ All notable changes to this project are listed here. Versions follow semantic ve
 - `design-playtest` accepts analytics data, marked `(data)` and capped at P2 until a watched session confirms the cause.
 - `f2p` adds timing questions (when money first appears) and a notification-pressure check.
 - Priorities: P3 is now "minor"; missing feedback on a core action is at least P2.
-- New command `design-board` and a live design board: `.design-board/board.html` shows the current step, sketches, open options, stage status and recent decisions, redrawn while you work. When the board is on, every skill is allowed to edit `.design-board/` without a prompt.
+- New command `design-board` and a live design board: `.design-board/board.html` shows the current step, sketches, open options, stage status and recent decisions, redrawn while you work. Every skill is always allowed to edit `.design-board/` without a prompt while a command runs (in later turns, init and `design-board on` offer once to add an allow rule to `.claude/settings.local.json`); whether the board is on decides whether skills use it.
 - `design-init` asks about platforms, business model and the board, and upgrades 0.2.0 projects. Existing documents are not migrated; old specs keep working.
 
 ## 0.2.0 - 2026-12-11

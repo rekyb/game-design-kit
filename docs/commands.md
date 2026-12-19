@@ -117,7 +117,7 @@ Stage 6. Turns raw notes into a report: the question tested, the setup, observed
 /game-design-kit:design-playtest notes/2026-12-10-session.md
 ```
 
-You can also run it with no argument and paste the notes. Analytics data (funnels, drop-off, session length) can come with the notes or alone. It counts as Observed and is marked `(data)`. Data shows where players stop, not why, so an issue backed only by data is at most P2 until a watched session confirms the cause. With `f2p` on, the report also checks timing: when money first appears and whether return prompts come more often than the player chose. It never changes the main doc or a spec directly. Each fix you accept is logged as Accepted in `decisions.md`, and `design-sync` folds it into the main doc.
+You can also run it with no argument and paste the notes. Analytics data (funnels, drop-off, session length) can come with the notes or alone. It counts as Observed and is marked `(data)`. Data shows where players stop, not why, so an issue backed only by data is at most P2 until a watched session confirms the cause. It never changes the main doc or a spec directly. Each fix you accept is logged as Accepted in `decisions.md`, and `design-sync` folds it into the main doc.
 
 ## design-spec
 
@@ -153,7 +153,7 @@ Switches the live design board on or off, or says where it is. The board is a lo
 - **`on`:** sets `board: on` in the config, adds a change-log line, copies `board.html` and writes `board-data.js`, both in `.design-board/` at the project root. Typing the command is your yes for these. The first time, it also offers to add `.design-board/` to `.gitignore`, and writes that only after a separate yes.
 - **`off`:** sets `board: off` and adds a change-log line. The folder stays; delete it by hand if you like. The kit never touches it again.
 
-Open `board.html` by double-clicking it. It redraws every few seconds while Claude updates `board-data.js` after each reply that changes the step, a sketch, an option or a status. Every skill has `allowed-tools: Read, Edit(.design-board/**)`, so board writes don't prompt; any other write still needs your approval. If a board write is denied, the kit says so once and carries on.
+Open `board.html` by double-clicking it. It redraws every few seconds while Claude updates `board-data.js` after each reply that changes the step, a sketch, an option or a status. Every skill has `allowed-tools: Read, Edit(.design-board/**)`, so board writes don't prompt while a command runs. In later turns of the conversation a board write can prompt in default permission mode, so `design-board on` offers once to add an allow rule for `.design-board/` to `.claude/settings.local.json`. Any other write still needs your approval. If a board write is denied, the kit says so once and carries on.
 
 ```
 /game-design-kit:design-board on
