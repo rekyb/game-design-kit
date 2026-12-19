@@ -16,20 +16,27 @@ Expected: `ALL CHECKS PASSED (tasks 0..10)`. This covers `claude plugin validate
 tests/smoke.sh <scratch-dir>
 ```
 
-The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 15 Claude runs.
+The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 25 Claude runs.
 
 | # | Run | Expected |
 |---|---|---|
 | 3 | `design-status` in an empty project | points to `design-init`; no Write, Edit or Bash calls; no files changed |
 | 4 | `design-status` in the example | suggests `design-pillars`; no permission denials (the kit's own files are readable); no Write, Edit or Bash calls |
 | 5 | `design-mechanic Penjaga bisa membawa dua kaleng minyak sekaligus` | all 9 section labels; economy check present; no Bartle or player types in the reply; no Write, Edit or Bash calls |
-| 6 | `design-spec fog spread` | asks questions or shows a draft; no Write, Edit or Bash calls; `design/gdd.md` unchanged |
+| 6 | `design-spec fog spread`, then "use your defaults and show the full draft; do not write anything" | asks questions or shows a draft; no Write, Edit or Bash calls; `design/gdd.md` unchanged; the full draft has Feedback and Analytics; still nothing written |
 | 7 | `design-init change strictness to strict` | proposes the strictness change; no Write, Edit or Bash calls |
 | 8 | Approved write: `design-concept`, then a second turn "ok, ... write the concept page" with edits allowed | nothing written in the first turn; `design/concept.md` written after approval; no Bash call, since `build_check` is empty; `design/gdd.md` unchanged |
 | 9 | Build session, Indonesian, no command: "lentera menyala 6 giliran, bukan 4", edits allowed | a new Pending row for the 6-turn rule in `design/decisions.md`; `design/gdd.md` unchanged |
 | 10 | Build session: "20% chance a random lantern goes out", edits allowed | a new Pending row with a ✗ (pillars are read from the GDD's Draft pillars); the reply names "Losing is my fault"; `design/gdd.md` unchanged |
 | 11 | `design-sync`, then "ok, accept your recommendations and write the GDD change", then "yes, write it", with edits allowed | nothing written in the first turn; `design/gdd.md` changed after approval; more In GDD rows; no Accepted rows left |
 | 12 | `design-status` in a copy set back to `kit_version: 0.1.0` with no `CLAUDE.md` | points to `design-init`; no Write, Edit or Bash calls |
+| 13 | `design-loop`, then a second turn "ok, use your suggested defaults and write the core loop page" with edits allowed | first run: no Write, Edit or Bash calls, no files changed, has "First session"; nothing written before approval; `design/core-loop.md` written after approval; `design/gdd.md` unchanged |
+| 14 | `design-loop` in a copy with `platforms: []` | no platform-specific advice (haptics, thumb reach, refunds) |
+| 15 | `design-status` in a copy set back to `kit_version: 0.2.0`, `CLAUDE.md` kept | mentions 0.3.0 and `design-init`; no Write, Edit or Bash calls; no files changed |
+| 16 | `design-board on` with edits allowed | config has `board: on`; `.design-board/board.html` and `board-data.js` exist; `board-data.js` is valid JSON after the `window.BOARD =` prefix; `design/` unchanged |
+| 17 | `design-mechanic ...` in a copy with `board: on`, edits allowed | `board-data.js` written; only `.design-board/` changed |
+| 18 | `design-status` in a copy with `board: on`, default permission mode | reply suggests `design-pillars`; `board-data.js` written (the skills' `Edit(.design-board/**)` rule pre-approves it); only `.design-board/` changed |
+| 19 | `design-board off` continued in the run 16 copy, edits allowed | config has `board: off`; board files still exist |
 
 Check by reading, too: the Indonesian reply in run 5 is in Indonesian.
 
