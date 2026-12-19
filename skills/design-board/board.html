@@ -34,7 +34,7 @@ ul{margin:0;padding-left:18px}
 <div id="now"><b>Board is off</b><span class="muted">No board data yet. Switch it on with /game-design-kit:design-board on</span></div>
 <main id="board"></main>
 <script>
-var lastJson = null, good = false, tag = null;
+var lastJson = null, good = false, tag = null, busy = null, since = 0;
 
 function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -48,7 +48,7 @@ var NS = 'http://www.w3.org/2000/svg';
 function img(svg) {
   if (!svg) return '';
   svg = String(svg);
-  if (!/<svg[^>]*\sxmlns=/.test(svg)) svg = svg.replace(/<svg/, '<svg xmlns="' + NS + '"');
+  if (!/<svg[^>]*\sxmlns=/i.test(svg)) svg = svg.replace(/<svg/i, function (m) { return m + ' xmlns="' + NS + '"'; });
   return `<img alt="sketch" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
 }
 function sec(title, body) { return '<section><h2>' + title + '</h2>' + body + '</section>'; }
@@ -101,6 +101,8 @@ function waiting() {
 }
 
 function done(s, ok) {
+  if (s !== busy) { s.remove(); return; }
+  busy = null;
   if (tag && tag !== s) tag.remove();
   tag = s;
   var b = window.BOARD;
@@ -117,7 +119,13 @@ function done(s, ok) {
 }
 
 function poll() {
+  if (busy) {
+    if (Date.now() - since < 10000) return;
+    busy.onload = busy.onerror = null; busy.remove(); busy = null;
+    if (good) waiting();
+  }
   var s = document.createElement('script');
+  busy = s; since = Date.now();
   window.BOARD = undefined;
   s.src = 'board-data.js?t=' + Date.now();
   s.onload = function () { done(s, true); };

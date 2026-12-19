@@ -240,7 +240,7 @@ if [ "$last" -ge 11 ]; then
   check "W7 page exists" test -f $h
   check "W7 page loads board-data.js" grep -q "board-data.js" $h
   check "W7 page: no fetch" bash -c "! grep -q 'fetch(' $h"
-  check "W7 page: no network URLs" bash -c "! grep -vF 'www.w3.org/2000/svg' $h | grep -qE 'https?://'"
+  check "W7 page: no network URLs" bash -c "! sed 's#http://www\.w3\.org/2000/svg##g' $h | grep -qE 'https?://'"
   check "W7 page: svg as image" grep -q "data:image/svg+xml" $h
   check "W7 page: version marker" grep -q "<!-- design-board v1 -->" $h
   check "W7 page: waiting note" grep -qi "waiting for update" $h
