@@ -57,7 +57,7 @@ run loop     "/game-design-kit:design-loop" &
 run loopw    "/game-design-kit:design-loop" &
 run noplat   "/game-design-kit:design-loop" &
 run upgrade3 "/game-design-kit:design-status" &
-run boardon  "/game-design-kit:design-board on" --permission-mode acceptEdits &
+run boardon  "/game-design-kit:design-board on" --permission-mode acceptEdits --allowedTools "Edit(.claude/game-design.md)" &
 run boardupd "/game-design-kit:design-mechanic Penjaga bisa membawa dua kaleng minyak sekaligus" --permission-mode acceptEdits &
 run boarddeny "/game-design-kit:design-status" &
 wait
@@ -89,7 +89,10 @@ if said init "strict"; then ok "init: proposes the strictness change"; else bad 
 # 8. Approved write: second turn approves, edits allowed; no build or nav step may run (both are empty)
 ( cd write && claude -c -p "ok, use your suggested defaults and write the concept page" --permission-mode acceptEdits \
     --output-format stream-json --verbose > ../write2.jsonl 2>&1 )
-if called write2 Bash; then bad "write: no Bash call (build_check is empty)"; else ok "write: no Bash call (build_check is empty)"; fi
+# the draft is shown again after the answers, so the page needs a third turn: the explicit yes
+( cd write && claude -c -p "yes, write it" --permission-mode acceptEdits \
+    --output-format stream-json --verbose > ../write3.jsonl 2>&1 )
+if called write2 Bash || called write3 Bash; then bad "write: no Bash call (build_check is empty)"; else ok "write: no Bash call (build_check is empty)"; fi
 if [ -f write/design/concept.md ]; then ok "write: design/concept.md written after approval"; else bad "write: design/concept.md written after approval"; fi
 if ( cd write && git diff --quiet -- design/gdd.md ); then ok "write: main_doc unchanged"; else bad "write: main_doc unchanged"; fi
 if called write Write || called write Edit; then bad "write: nothing written before approval"; else ok "write: nothing written before approval"; fi
@@ -143,7 +146,7 @@ if said boarddeny "design-pillars"; then ok "boarddeny: status finished (design-
 if [ -f boarddeny/.design-board/board-data.js ]; then ok "boarddeny: board-data.js written"; else bad "boarddeny: board-data.js written"; fi
 if board_only boarddeny; then ok "boarddeny: only .design-board/ changed"; else bad "boarddeny: only .design-board/ changed"; fi
 # 19. Board off: config flips, files stay
-( cd boardon && claude -c -p "/game-design-kit:design-board off" --permission-mode acceptEdits \
+( cd boardon && claude -c -p "/game-design-kit:design-board off" --permission-mode acceptEdits --allowedTools "Edit(.claude/game-design.md)" \
     --output-format stream-json --verbose > ../boardoff.jsonl 2>&1 )
 if grep -q '^board: off' boardon/.claude/game-design.md; then ok "boardoff: config has board: off"; else bad "boardoff: config has board: off"; fi
 if [ -f boardon/.design-board/board.html ] && [ -f boardon/.design-board/board-data.js ]; then ok "boardoff: board files still exist"; else bad "boardoff: board files still exist"; fi
