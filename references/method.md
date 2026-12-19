@@ -113,7 +113,7 @@ Missing or unclear feedback on a core player action is at least P2.
 - The config's `platforms` lists `mobile`, `desktop` or both. Empty means no platform advice.
 - Read `${CLAUDE_PLUGIN_ROOT}/references/platforms/<platform>.md` for each listed platform. Never bring up an unlisted platform's advice.
 - Platform targets (for example, "playing within N seconds") are suggested defaults labelled Hypothesis. They never fail a gate alone.
-- `f2p` and `premium` are the business-model add-ons, for free and paid games. Both can be on. Every question about money or return visits goes through the dark-pattern check (`f2p`) or the fair-value check (`premium`).
+- `f2p` and `premium` are the business-model add-ons, for free and paid games. Both can be on. Every question about money or return visits goes through the check of each enabled add-on: the dark-pattern check when `f2p` is on, the fair-value check when `premium` is on.
 
 ## Strictness
 
@@ -182,4 +182,5 @@ Commands write rows only after the user's yes, except build sessions, which writ
 - If `board.html` is missing, or its version marker is older than the kit's, copy it from `${CLAUDE_PLUGIN_ROOT}/skills/design-board/board.html` first.
 - If a board write is denied or fails, say so once in one line, keep working, and do not try again in that command run.
 - With `board: off` or no `board` key, never touch the board.
+- Draw only when seeing helps more than reading: a rough screen layout, the three loop rings, a first-session timeline, a resource flow (with `economy`), or the difference between two options. No sketch is fine; text-only topics leave the previous sketch or none.
 - Sketch only what has been said, as a rough wireframe: grey boxes, plain labels, one accent colour. Label anything filled in "Assumed"; unknown numbers show as `TBD`.
