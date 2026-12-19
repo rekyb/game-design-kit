@@ -193,6 +193,8 @@ if [ "$last" -ge 11 ]; then
   for k in platforms board; do check "W3 template has key $k" grep -q "^$k:" $t; done
   check "W3 template lists premium" grep -q "premium" $t
   check "W3 init writes 0.3.0" grep -q "kit_version: 0.3.0" $i
+  check "W3 init offers .gitignore for the board" grep -q "gitignore" $i
+  check "W3 init offers the allow rule" grep -q "settings.local.json" $i
   check "W3 init upgrades below 0.3.0" grep -q "below \`0.3.0\`" $i
   check "W3 init asks platforms" grep -qi "mobile, desktop or both" $i
   check "W3 init asks how players pay" grep -qi "paid up front" $i

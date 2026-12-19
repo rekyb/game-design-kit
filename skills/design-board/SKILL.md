@@ -26,19 +26,21 @@ Say whether the board is on (`board: on` in the config; a missing key means off)
 
 Typing `design-board on` is the user's yes for every change in this step except the `.gitignore` line, which needs its own yes: no second approval turn for the rest.
 
-If the config already has `board: on`, skip the config and change-log lines and the `.gitignore` offer: do steps 2–4 only (refresh the board files and give the path).
+If the config already has `board: on`, skip the config and change-log lines: do steps 2–5 (refresh the board files, give the path, and make the `.gitignore` offer if it is still due).
 
-1. In the config, set `board: on` (add the key after `platforms:` if it is missing) and add a change-log line with today's date: `YYYY-MM-DD: Board switched on.` Change nothing else in the config. In the reply, show the config line you changed and the log line.
+1. In the config, set `board: on` (add the key after `platforms:` if it is missing, or after `strictness:` if there is no `platforms:` line) and add a change-log line with today's date: `YYYY-MM-DD: Board switched on.` Change nothing else in the config. In the reply, show the config line you changed and the log line.
 2. If `.design-board/board.html` is missing, or its version marker (`<!-- design-board vN -->`) is older than the kit's, copy `${CLAUDE_PLUGIN_ROOT}/skills/design-board/board.html` there unchanged: Read that exact path (also for the version marker; no Glob or Grep on the kit folder) and Write the identical text (no shell `cp`; only Write/Edit on `.design-board/` is pre-approved).
 3. Write `.design-board/board-data.js` with the current state (section 5).
 4. Give the full path of `board.html` to open. Say it redraws by itself every few seconds while it is open.
-5. **One-time `.gitignore` offer.** Only at the first switch-on (the change log had no "Board switched on" line before this run), and only if the project's `.gitignore` does not already list `.design-board/`, offer to add this line to `.gitignore`:
+5. **One-time `.gitignore` offer.** Only the first time: skip it if the project's `.gitignore` already lists `.design-board/`, or the change log has a "Board .gitignore declined" line. Otherwise offer to add this line to `.gitignore`:
 
    ```
    .design-board/
    ```
 
-   Write it only after a yes. Whatever the answer, never offer again.
+   Write it only after a yes. If declined, add the change-log line `YYYY-MM-DD: Board .gitignore declined.` so it is never offered again.
+
+6. **One-time allow-rule offer.** The skills' own `Edit(.design-board/**)` permission holds only while a kit command runs, so board writes in later turns of the conversation may prompt. Make a one-time offer to add an allow rule for `.design-board/` to the project's `.claude/settings.local.json`: show the exact entry `{ "permissions": { "allow": ["Edit(.design-board/**)"] } }` (merged into any existing file) and write it only after a separate yes; if declined, add the change-log line "Board allow rule declined" and do not offer again. Skip it if that file already has the rule or the change log has that line.
 
 If a board write is denied or fails, say so once in one line and carry on: the config change still stands, and the board can be written later (the method's Board section). Board files are the only files the standing yes covers.
 
@@ -81,4 +83,4 @@ window.BOARD = {
 
 ## 6. Reply
 
-Keep it short: the config line changed (for `on`/`off`), the board path, the `.gitignore` offer if due, and one line on what the board will show next. Nothing else.
+Keep it short: the config line changed (for `on`/`off`), the board path, the `.gitignore` and allow-rule offers if due, and one line on what the board will show next. Nothing else.
