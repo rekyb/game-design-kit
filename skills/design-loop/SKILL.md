@@ -37,7 +37,7 @@ If there are no pillars (no `pillars.md` and no pillars in `main_doc`), the loop
 
 Fill `${CLAUDE_SKILL_DIR}/template.md` section by section. Follow the method's Working loop: at most 3 questions per message, each with a suggested default. Keep unknown facts as `TBD`; never invent them.
 
-- **Moment, Session and Meta loop:** for each, the repeated action, its feedback, its reward or change of state, and the pillar it serves. Each loop must end in a reward or change of state. For the Meta loop, also ask why the player comes back. Use flow to check that challenge keeps up with skill across the levels, and SDT for what each loop gives competence, autonomy and relatedness.
+- **Moment, Session and Meta loop:** for each, the repeated action, its feedback, its reward or change of state, and the pillar it serves (`not written` if there are no pillars). Each loop must end in a reward or change of state. For the Meta loop, also ask why the player comes back. Use flow to check that challenge keeps up with skill across the levels, and SDT for what each loop gives competence, autonomy and relatedness.
 - **First session:**
   - When play starts: take the target from each listed platform file's First session section, labelled Hypothesis. If `platforms` is empty, ask, with `TBD` as the default.
   - The teaching-order table: one new mechanic per row, taught in play where possible.
@@ -54,7 +54,7 @@ Only for add-ons listed in `addons`:
 
 - `economy`: the sources and drains of each loop, using the economy reference's questions.
 - `f2p`: when money first appears and what comes before it (the f2p reference's timing questions), then the full dark-pattern check on the Meta loop and on everything held back in the first session.
-- `premium`: what the player gets in the first hour, then the full Fair-value check (premium reference) wherever the dark-pattern check would run.
+- `premium`: what the player gets in the first hour, then the full Fair-value check (premium reference) on the first hour, the Meta loop and everything held back in the first session.
 - `mastery`: what the Moment loop still teaches after hours of play.
 
 Any question about money or return visits goes through the check of each enabled business-model add-on (method, Platforms and business model section).
@@ -77,6 +77,6 @@ Propose the Core loop row update in `.claude/game-design.md` and a change-log li
 
 ## 9. Strictness
 
-- `light`: ask at most 1 question, fill the rest with defaults marked Hypothesis, and skip the gate list in section 6.
+- `light`: ask at most 1 question, fill the rest with defaults marked Hypothesis (including why the player comes back, which becomes a default, not an extra question), and skip the gate list in section 6.
 - `standard`: ask the key questions and check the gate.
 - `strict`: full gate check; the stage check in section 2 blocks until the user confirms.

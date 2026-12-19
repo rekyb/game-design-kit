@@ -7,7 +7,7 @@
 - Action: <what the player does>
 - Feedback: <what the game shows, plays or makes them feel right away>
 - Reward or change of state: <what the action earns or changes>
-- Pillar served: <pillar name>
+- Pillar served: <pillar name, or `not written` if there are no pillars>
 
 ## Session loop
 
@@ -16,7 +16,7 @@
 - Action: <what the player does across the session>
 - Feedback: <how the session shows progress>
 - Reward or change of state: <what ending the session earns or changes>
-- Pillar served: <pillar name>
+- Pillar served: <pillar name, or `not written` if there are no pillars>
 
 ## Meta loop
 
@@ -25,7 +25,7 @@
 - Action: <what the player does between sessions>
 - Feedback: <how long-term progress shows>
 - Reward or change of state: <what carries over>
-- Pillar served: <pillar name>
+- Pillar served: <pillar name, or `not written` if there are no pillars>
 - Why the player comes back: <the reason to start another session>
 
 ## First session
