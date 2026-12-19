@@ -53,8 +53,8 @@ Nine stages take a game from idea to ready for development. Each has a question,
    - Deliverable: reference analysis and a borrow/avoid list.
    - Gate: at least 3 reference games are analysed; each has a borrow or avoid note tied to a pillar; the main difference from them is stated.
 4. **Core loop:** What does the player do again and again?
-   - Deliverable: a loop description at three levels: moment (seconds), session (one level or match), meta (between sessions).
-   - Gate: all three loop levels are described; each loop ends in a reward or change of state; each loop serves at least one pillar.
+   - Deliverable: a loop description at three levels and a first-session plan. The levels are moment (seconds), session (one level or match) and meta (between sessions).
+   - Gate: all three loop levels are described, each ending in a reward or change of state; each loop serves at least one pillar; the first session is planned: when play starts, the order mechanics are taught one at a time, and the first win.
 5. **Prototype:** Do these rules create the play we want?
    - Deliverable: a throwaway prototype and the answer it gave.
    - Gate: the prototype answers one written question; it was built as cheaply as possible; the answer is recorded, including "no".
@@ -96,13 +96,24 @@ Evidence labels, on every finding or claim about play:
 - **Inferred:** reasoned from the rules, not seen.
 - **Assumed:** a guess with no direct support.
 
+Analytics data counts as Observed, marked `(data)`. It shows where players stop, not why, so pair it with a watched session before ranking a fix P1.
+
 Mark Inferred and Assumed claims about feel or play as **Needs playtest**.
 
 Priorities, on every issue or gap, each with the smallest fix:
 
 - **P1:** blocks the current stage or breaks a pillar.
 - **P2:** weakens the experience; fix before the next stage.
-- **P3:** polish; fix when convenient.
+- **P3:** minor; fix when convenient.
+
+Missing or unclear feedback on a core player action is at least P2.
+
+## Platforms and business model
+
+- The config's `platforms` lists `mobile`, `desktop` or both. Empty means no platform advice.
+- Read `${CLAUDE_PLUGIN_ROOT}/references/platforms/<platform>.md` for each listed platform. Never bring up an unlisted platform's advice.
+- Platform targets (for example, "playing within N seconds") are suggested defaults labelled Hypothesis. They never fail a gate alone.
+- `f2p` and `premium` are the business-model add-ons, for free and paid games. Both can be on. Every question about money or return visits goes through the dark-pattern check (`f2p`) or the fair-value check (`premium`).
 
 ## Strictness
 
@@ -143,7 +154,7 @@ Columns: `| Date | Decision | Status | Source | Pillars |`. New rows go at the b
 - **Dropped:** rejected; kept as history.
 - **In GDD:** written into `main_doc`.
 
-Source: `build session`, `design-mechanic`, `design-playtest`, `design-spec`, `design-sync`, or `user request`.
+Source: `build session`, `design-loop`, `design-mechanic`, `design-playtest`, `design-spec`, `design-sync`, or `user request`.
 
 Pillars: for each pillar whose decision test applies, ✓, or ✗ with a reason of 6 words or fewer. Write `n/a` if no test applies, `not written` if there are no pillars. Read pillars from `<design_dir>pillars.md`, else from a pillars section in `main_doc`; for draft pillars without decision tests, judge against the pillar statement. An entry accepted despite a ✗ as a deliberate exception gets ` · exception` appended.
 
@@ -156,8 +167,19 @@ Who writes rows:
 | Build session (project `CLAUDE.md`) | a request changes a design rule | Pending |
 | `design-mechanic` | verdict keep, and the user accepts logging it | Accepted |
 | `design-playtest` | each fix the user accepts | Accepted |
+| `design-loop` | the loop settles or changes a rule relative to `main_doc` | Accepted |
 | `design-spec` | the spec settles or changes a rule relative to `main_doc` | Accepted |
 | `design-sync` | reviewing Pending rows; folding into `main_doc` | Accepted, Dropped, In GDD |
 | Any command or session | the user explicitly asks for a direct `main_doc` change, after it is written | In GDD |
 
 Commands write rows only after the user's yes, except build sessions, which write Pending and say so in one line. Only `design-sync`, or an explicit user request, changes `main_doc` from the log.
+
+## Board
+
+- If the config has `board: on`, then after a reply that changes the step, the options, the sketch or a status, rewrite `.design-board/board-data.js` in full. Skip the write when nothing on the board changed.
+- This holds for every reply in the conversation once a kit command has run in it, including follow-up turns, not only the command's first reply. It overrides a command's "write no files" line for the board files only.
+- `board: on` is the user's standing yes for the two board files, `board.html` and `board-data.js`. No before/after is shown for them. It never covers any other file.
+- If `board.html` is missing, or its version marker is older than the kit's, copy it from `${CLAUDE_PLUGIN_ROOT}/skills/design-board/board.html` first.
+- If a board write is denied or fails, say so once in one line, keep working, and do not try again in that command run.
+- With `board: off` or no `board` key, never touch the board.
+- Sketch only what has been said, as a rough wireframe: grey boxes, plain labels, one accent colour. Label anything filled in "Assumed"; unknown numbers show as `TBD`.

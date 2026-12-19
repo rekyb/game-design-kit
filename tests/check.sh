@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Structural checks for game-design-kit, taken from the plan's Verify steps.
-# Usage: tests/check.sh [LAST_TASK]   (runs the checks for tasks 0..LAST_TASK; default 10)
+# Usage: tests/check.sh [LAST_TASK]   (runs the checks for tasks 0..LAST_TASK; default 11)
 set -u
 cd "$(dirname "$0")/.."
-last=${1:-10}
+last=${1:-11}
 fail=0
 ok()   { echo "PASS  $1"; }
 bad()  { echo "FAIL  $1"; fail=1; }
@@ -13,13 +13,13 @@ le()   { local name=$1 got=$2 max=$3; if [ -n "$got" ] && [ "$got" -le "$max" ];
 heads() { [ -f "$1" ] && grep -c "^## " "$1" || echo 0; }
 lines() { [ -f "$1" ] && wc -l < "$1" | tr -d ' ' || echo ""; }
 
-skill_ok() { # frontmatter has exactly the 4 required keys plus allowed-tools: Read
+skill_ok() { # frontmatter has exactly the 4 required keys plus allowed-tools: Read, Edit(.design-board/**)
   local f=$1
   [ -f "$f" ] || return 1
   local fm; fm=$(awk 'NR==1&&/^---$/{on=1;next} on&&/^---$/{exit} on' "$f")
   local keys; keys=$(printf '%s\n' "$fm" | grep -oE '^[a-z-]+:' | sort | tr '\n' ' ')
   [ "$keys" = "allowed-tools: argument-hint: description: disable-model-invocation: name: " ] || return 1
-  printf '%s\n' "$fm" | grep -qx 'allowed-tools: Read' || return 1
+  printf '%s\n' "$fm" | grep -qx 'allowed-tools: Read, Edit(.design-board/\*\*)' || return 1
   printf '%s\n' "$fm" | grep -qx 'disable-model-invocation: true'
 }
 reads_method() { grep -q 'CLAUDE_PLUGIN_ROOT}/references/method.md' "$1" && grep -q '.claude/game-design.md' "$1" && grep -q 'design-init' "$1"; }
@@ -35,7 +35,7 @@ if [ "$last" -ge 0 ]; then
 fi
 
 if [ "$last" -ge 1 ]; then
-  eq "T1 method.md has 10 sections" "$(heads references/method.md)" 10
+  eq "T1 method.md has 12 sections" "$(heads references/method.md)" 12
   le "T1 method.md <= 200 lines" "$(lines references/method.md)" 200
   for f in core/sdt core/flow core/rite addons/story-art addons/multiplayer addons/economy addons/mastery; do
     eq "T1 $f.md has 4 sections" "$(heads references/$f.md)" 4
@@ -159,6 +159,22 @@ if [ "$last" -ge 10 ]; then
   check "G3 spec logs settled or changed rules" grep -q "settles or changes" skills/design-spec/SKILL.md
   check "G4 docs: build-session exception to 'nothing written'" grep -q "build sessions" docs/getting-started.md
   check "G4 docs: re-run init mentions the upgrade" grep -q "0.2.0" docs/getting-started.md
+fi
+
+if [ "$last" -ge 11 ]; then
+  # 0.3.0: platforms, first session, feedback and the board
+  m=references/method.md
+  check "W1 method: platforms section" grep -q "^## Platforms and business model" $m
+  check "W1 method: platform files" grep -q "references/platforms/" $m
+  check "W1 method: premium named" grep -q "premium" $m
+  check "W1 method: board section" grep -q "^## Board" $m
+  check "W1 method: board path" grep -q ".design-board/" $m
+  check "W1 method: standing yes" grep -q "standing yes" $m
+  check "W1 method: P2 feedback line" grep -q "Missing or unclear feedback on a core player action is at least P2" $m
+  check "W1 method: P3 no longer polish" bash -c "! grep -q 'P3:\*\* polish' $m"
+  check "W1 method: data evidence" grep -q "(data)" $m
+  check "W1 method: stage 4 first session" grep -q "first-session plan" $m
+  check "W1 method: design-loop writes the log" grep -q "design-loop" $m
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi

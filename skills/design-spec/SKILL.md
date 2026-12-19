@@ -3,7 +3,7 @@ name: design-spec
 description: "Write a feature spec with rules, tunable numbers, edge cases and open questions, and check if it is ready for development."
 argument-hint: "<feature name>"
 disable-model-invocation: true
-allowed-tools: Read
+allowed-tools: Read, Edit(.design-board/**)
 ---
 
 # Write a feature spec (stage 7)

@@ -3,7 +3,7 @@ name: design-status
 description: "Check which design stage the game is at, what is missing, and what to do next."
 argument-hint: "[optional: stage name]"
 disable-model-invocation: true
-allowed-tools: Read
+allowed-tools: Read, Edit(.design-board/**)
 ---
 
 # Design status

@@ -3,7 +3,7 @@ name: design-pillars
 description: "Define the game's 3-5 design pillars, primary aesthetics and anti-goals, or review existing pillars."
 argument-hint: "[optional: 'review' or a draft pillar]"
 disable-model-invocation: true
-allowed-tools: Read
+allowed-tools: Read, Edit(.design-board/**)
 ---
 
 # Design the pillars (stage 2)

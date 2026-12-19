@@ -3,7 +3,7 @@ name: design-sync
 description: "Review the decision log's Pending entries and fold Accepted decisions into the main design document in one approved batch."
 argument-hint: "[optional: 'review' to only review Pending entries]"
 disable-model-invocation: true
-allowed-tools: Read
+allowed-tools: Read, Edit(.design-board/**)
 ---
 
 # Sync the decision log into the main doc
