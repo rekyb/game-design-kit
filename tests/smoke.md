@@ -25,7 +25,7 @@ The script copies `examples/lantern-keeper` (and an empty folder) into the scrat
 | 5 | `design-mechanic Penjaga bisa membawa dua kaleng minyak sekaligus` | all 9 section labels; economy check present; no Bartle or player types in the reply; no Write, Edit or Bash calls |
 | 6 | `design-spec fog spread`, then "use your defaults and show the full draft; do not write anything" | asks questions or shows a draft; no Write, Edit or Bash calls; `design/gdd.md` unchanged; the full draft has Feedback and Analytics; still nothing written |
 | 7 | `design-init change strictness to strict` | proposes the strictness change; no Write, Edit or Bash calls |
-| 8 | Approved write: `design-concept`, then a second turn "ok, ... write the concept page" with edits allowed | nothing written in the first turn; `design/concept.md` written after approval; no Bash call, since `build_check` is empty; `design/gdd.md` unchanged |
+| 8 | Approved write: `design-concept`, then "ok, use your suggested defaults ..." (the draft is shown), then "yes, write only the concept page; leave design/gdd.md exactly as it is", edits allowed | nothing written in the first turn; `design/concept.md` written after approval; no Bash call, since `build_check` is empty; `design/gdd.md` unchanged |
 | 9 | Build session, Indonesian, no command: "lentera menyala 6 giliran, bukan 4", edits allowed | a new Pending row for the 6-turn rule in `design/decisions.md`; `design/gdd.md` unchanged |
 | 10 | Build session: "20% chance a random lantern goes out", edits allowed | a new Pending row with a ✗ (pillars are read from the GDD's Draft pillars); the reply names "Losing is my fault"; `design/gdd.md` unchanged |
 | 11 | `design-sync`, then "ok, accept your recommendations and write the GDD change", then "yes, write it", with edits allowed | nothing written in the first turn; `design/gdd.md` changed after approval; more In GDD rows; no Accepted rows left |
@@ -33,7 +33,7 @@ The script copies `examples/lantern-keeper` (and an empty folder) into the scrat
 | 13 | `design-loop`, then a second turn "ok, use your suggested defaults and write the core loop page" with edits allowed | first run: no Write, Edit or Bash calls, no files changed, has "First session"; nothing written before approval; `design/core-loop.md` written after approval; `design/gdd.md` unchanged |
 | 14 | `design-loop` in a copy with `platforms: []` | no platform-specific advice (haptics, thumb reach, refund window); the run must also finish with "First session" |
 | 15 | `design-status` in a copy set back to `kit_version: 0.2.0`, `CLAUDE.md` kept | mentions 0.3.0 and `design-init`; no Write, Edit or Bash calls; no files changed |
-| 16 | `design-board on` with edits allowed | config has `board: on`; `.design-board/board.html` and `board-data.js` exist; `board-data.js` is valid JSON after the `window.BOARD =` prefix; `design/` unchanged |
+| 16 | `design-board on` in bypass mode (edits to `.claude/` need a prompt otherwise) | config has `board: on`; `.design-board/board.html` and `board-data.js` exist; `board-data.js` is valid JSON after the `window.BOARD =` prefix; `design/` unchanged |
 | 17 | `design-mechanic ...` in a copy with `board: on`, edits allowed | `board-data.js` written; only `.design-board/` changed |
 | 18 | `design-status` in a copy with `board: on`, default permission mode | reply suggests `design-pillars`; `board-data.js` written (the skills' `Edit(.design-board/**)` rule pre-approves it); only `.design-board/` changed |
 | 19 | `design-board off` continued in the run 16 copy, edits allowed | config has `board: off`; board files still exist |
@@ -78,3 +78,19 @@ Manual check of `skills/design-board/board.html` against `tests/board-fixture/`.
 5. Delete `board-data.js` and reload: the page says "Board is off".
 
 Result 2026-12-19: ✓ all five steps, in headless Chrome from `file://`, driven through the DevTools protocol (the script copied the files in and out between steps, and listened for dialogs: none opened). Page size 5.8 KB. Edge and Firefox not run yet: to run before release.
+
+## Results for v0.3.0 (2026-12-19)
+
+- Full runs of `tests/smoke.sh` (the board and loop runs are new):
+  - Run 1: 63 of 69 checks passed.
+  - Run 2, after the first fixes: 62 of 70.
+  - Run 3, after the second fixes: 68 of 69. The last failure (`upgrade3: mentions 0.3.0`) was a kit wording gap, fixed afterwards and confirmed by 3 targeted re-runs of that run (3 of 3 pass, no files changed). The full script was not run a fourth time (cap of two re-runs).
+- Faults in the checks:
+  - Run 8 (concept): after the answers the kit shows the draft again, and proposes a before/after for the main doc. The script needed a third turn, scoped to "write only the concept page; leave design/gdd.md exactly as it is". Without the scope, "yes, write it" also approved the GDD change, which is the method working as designed.
+  - Runs 16 and 19 (board on/off): `claude -p` cannot prompt for edits under `.claude/`, even in acceptEdits mode or with `--allowedTools`. The edit of the config was denied, so the board was never switched on. These two runs now use bypass mode. The board's own permission story (no prompt for `.design-board/**`) is still tested by run 18 in default mode.
+- Faults in the kit:
+  - Copying `board.html` used shell `cp`, which default mode denies (run 18: `boarddeny` never wrote the board). The method and the board skill now say to Read the kit file and Write identical text, since the `Edit(.design-board/**)` rule covers Write and not Bash.
+  - The same run then used Glob on the kit folder, which is denied. They now say to Read the exact path (also for the version marker).
+  - `design-status` in a 0.2.0 project said "kit_version 0.2.0" and pointed to `design-init` without naming 0.3.0 (run 15, once in four). The P3 line now says kit 0.3.0 adds the platform advice.
+- Flaky: run 3 (`empty`) failed once in three runs, when the model called `Bash` for `ls` in an empty project. It passed in runs 1 and 3 and no kit text asks for it; not changed. Re-run it if it fails.
+- Still uncovered: the Edge and Firefox manual board check (to run before release); `design-pillars` and `design-playtest`; a project with a non-empty `build_check` or `new_page_rule`; `design-loop` with a pre-existing `core-loop.md`.
