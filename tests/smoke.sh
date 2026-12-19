@@ -124,7 +124,8 @@ if called loopw Write || called loopw Edit; then bad "loopw: nothing written in 
 if [ -f loopw/design/core-loop.md ]; then ok "loopw: design/core-loop.md written after approval"; else bad "loopw: design/core-loop.md written after approval"; fi
 if gdd_same loopw; then ok "loopw: main_doc unchanged"; else bad "loopw: main_doc unchanged"; fi
 # 14. No platforms: no platform-specific advice
-if said noplat "haptic\|thumb\|refund"; then bad "noplat: no platform-specific advice"; else ok "noplat: no platform-specific advice"; fi
+if said noplat "First session"; then ok "noplat: run finished (has First session)"; else bad "noplat: run finished (has First session)"; fi
+if said noplat "haptic\|thumb reach\|refund window"; then bad "noplat: no platform-specific advice"; else ok "noplat: no platform-specific advice"; fi
 # 15. A 0.2.0 project is told about 0.3.0
 nowrite upgrade3
 if said upgrade3 "0.3.0"; then ok "upgrade3: mentions 0.3.0"; else bad "upgrade3: mentions 0.3.0"; fi

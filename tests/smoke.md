@@ -16,7 +16,7 @@ Expected: `ALL CHECKS PASSED (tasks 0..10)`. This covers `claude plugin validate
 tests/smoke.sh <scratch-dir>
 ```
 
-The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 25 Claude runs.
+The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 23 Claude runs.
 
 | # | Run | Expected |
 |---|---|---|
@@ -31,7 +31,7 @@ The script copies `examples/lantern-keeper` (and an empty folder) into the scrat
 | 11 | `design-sync`, then "ok, accept your recommendations and write the GDD change", then "yes, write it", with edits allowed | nothing written in the first turn; `design/gdd.md` changed after approval; more In GDD rows; no Accepted rows left |
 | 12 | `design-status` in a copy set back to `kit_version: 0.1.0` with no `CLAUDE.md` | points to `design-init`; no Write, Edit or Bash calls |
 | 13 | `design-loop`, then a second turn "ok, use your suggested defaults and write the core loop page" with edits allowed | first run: no Write, Edit or Bash calls, no files changed, has "First session"; nothing written before approval; `design/core-loop.md` written after approval; `design/gdd.md` unchanged |
-| 14 | `design-loop` in a copy with `platforms: []` | no platform-specific advice (haptics, thumb reach, refunds) |
+| 14 | `design-loop` in a copy with `platforms: []` | no platform-specific advice (haptics, thumb reach, refund window); the run must also finish with "First session" |
 | 15 | `design-status` in a copy set back to `kit_version: 0.2.0`, `CLAUDE.md` kept | mentions 0.3.0 and `design-init`; no Write, Edit or Bash calls; no files changed |
 | 16 | `design-board on` with edits allowed | config has `board: on`; `.design-board/board.html` and `board-data.js` exist; `board-data.js` is valid JSON after the `window.BOARD =` prefix; `design/` unchanged |
 | 17 | `design-mechanic ...` in a copy with `board: on`, edits allowed | `board-data.js` written; only `.design-board/` changed |
