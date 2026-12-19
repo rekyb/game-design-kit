@@ -151,6 +151,12 @@ if [ -f boarddeny/.design-board/board-data.js ]; then ok "boarddeny: board-data.
 if board_only boarddeny; then ok "boarddeny: only .design-board/ changed"; else bad "boarddeny: only .design-board/ changed"; fi
 if same_as_kit boarddeny/.design-board/board.html; then ok "boarddeny: board.html identical to the kit's"; else bad "boarddeny: board.html identical to the kit's"; fi
 if called boarddeny Bash; then bad "boarddeny: no Bash call"; else ok "boarddeny: no Bash call"; fi
+# 18b. Follow-up turn in default permission mode: the board is rewritten without a denial
+cp boarddeny/.design-board/board-data.js boarddeny-turn1.js
+( cd boarddeny && claude -c -p "Let's look at the Core loop stage now. What is the first thing to settle?" \
+    --output-format stream-json --verbose > ../boarddeny2.jsonl 2>&1 )
+if ! cmp -s boarddeny/.design-board/board-data.js boarddeny-turn1.js; then ok "boarddeny2: board-data.js changed in the follow-up turn"; else bad "boarddeny2: board-data.js changed in the follow-up turn"; fi
+if grep -q '"permission_denials":\[\]' boarddeny2.jsonl; then ok "boarddeny2: no permission denials"; else bad "boarddeny2: no permission denials"; fi
 # 19. Board off: config flips, files stay
 ( cd boardon && claude -c -p "/game-design-kit:design-board off" --permission-mode bypassPermissions \
     --output-format stream-json --verbose > ../boardoff.jsonl 2>&1 )

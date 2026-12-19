@@ -16,7 +16,7 @@ Expected: `ALL CHECKS PASSED (tasks 0..10)`. This covers `claude plugin validate
 tests/smoke.sh <scratch-dir>
 ```
 
-The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 24 Claude runs.
+The script copies `examples/lantern-keeper` (and an empty folder) into the scratch directory, installs the plugin there with project scope, and runs each command with `claude -p --output-format stream-json`. It checks the tool calls in each transcript, not only `git status`, because `claude -p` denies writes on its own and a clean `git status` alone proves little. Expected: `ALL SMOKE CHECKS PASSED`. It costs 25 Claude runs.
 
 | # | Run | Expected |
 |---|---|---|
@@ -37,6 +37,7 @@ The script copies `examples/lantern-keeper` (and an empty folder) into the scrat
 | 17 | `design-mechanic ...` in a copy with `board: on`, edits allowed | `board-data.js` written; only `.design-board/` changed |
 | 18 | `design-status` in a copy with `board: on`, default permission mode | reply suggests `design-pillars`; `board.html` identical to the kit's and no Bash call; `board-data.js` written (the skills' `Edit(.design-board/**)` rule pre-approves it); only `.design-board/` changed |
 | 19 | `design-board off` continued in the run 16 copy, bypass mode | config has `board: off`; board files still exist; only the config and `.design-board/` changed |
+| 20 | a follow-up turn (`claude -c -p`, asks about the Core loop stage) in the run 18 copy, default permission mode | `board-data.js` changed versus after the first turn; `"permission_denials":[]` in the transcript |
 
 Check by reading, too: the Indonesian reply in run 5 is in Indonesian.
 
