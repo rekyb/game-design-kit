@@ -200,6 +200,17 @@ if [ "$last" -ge 11 ]; then
   check "W3 init only adds add-ons on upgrade" grep -qi "only if the user explicitly asks" $i
   check "W3 fixture platforms" grep -qx "platforms: \[desktop, mobile\]" $x
   check "W3 fixture board off" grep -qx "board: off" $x
+  # Task 5: design-loop
+  skill_checks W4 design-loop
+  f=skills/design-loop/template.md; s=skills/design-loop/SKILL.md
+  eq "W4 loop template has 6 sections" "$(heads $f)" 6
+  for h in "Moment loop" "Session loop" "Meta loop" "First session" "Pillar check" "Open questions"; do check "W4 template: $h" grep -q "^## $h" $f; done
+  check "W4 template: teaching table" grep -q "| When | What the player meets | How it is taught | Win |" $f
+  check "W4 loop writes core-loop.md" grep -q "core-loop.md" $s
+  check "W4 loop logs decisions" grep -q "decisions.md" $s
+  check "W4 loop reads platforms" grep -q "references/platforms/" $s
+  check "W4 loop: fair-value and dark-pattern" bash -c "grep -q 'Fair-value' $s && grep -q 'dark-pattern' $s"
+  check "W4 loop: new_page_rule only if new" grep -q "only if the file is new" $s
 fi
 
 if [ "$fail" -eq 0 ]; then echo "ALL CHECKS PASSED (tasks 0..$last)"; else echo "CHECKS FAILED"; exit 1; fi
