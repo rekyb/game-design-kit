@@ -43,8 +43,8 @@ function esc(v) {
 }
 function arr(v) { return Array.isArray(v) ? v : []; }
 // SVG images need the SVG namespace to draw; add it when a sketch leaves it out.
-// It is a name, not an address: nothing is loaded from it.
-var NS = 'http:' + '/' + '/www.w3.org/2000/svg';
+// It is an identifier, not an address: nothing is loaded from it.
+var NS = 'http://www.w3.org/2000/svg';
 function img(svg) {
   if (!svg) return '';
   svg = String(svg);
