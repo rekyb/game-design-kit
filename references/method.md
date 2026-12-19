@@ -179,7 +179,7 @@ Commands write rows only after the user's yes, except build sessions, which writ
 - If the config has `board: on`, then after a reply that changes the step, the options, the sketch or a status, rewrite `.design-board/board-data.js` in full. Skip the write when nothing on the board changed.
 - This holds for every reply in the conversation once a kit command has run in it, including follow-up turns, not only the command's first reply. It overrides a command's "write no files" line for the board files only.
 - `board: on` is the user's standing yes for the two board files, `board.html` and `board-data.js`. No before/after is shown for them. It never covers any other file.
-- If `board.html` is missing, or its version marker is older than the kit's, copy it from `${CLAUDE_PLUGIN_ROOT}/skills/design-board/board.html` first: Read it and Write the identical text into `.design-board/` (no shell `cp`; the board's write rule covers Write, not Bash).
+- If `board.html` is missing, or its version marker is older than the kit's, copy it from `${CLAUDE_PLUGIN_ROOT}/skills/design-board/board.html` first: Read that exact path (no Glob, Grep or shell on the kit folder; only Read is pre-approved there) and Write the identical text into `.design-board/` (no shell `cp`; the board's write rule covers Write, not Bash).
 - If a board write is denied or fails, say so once in one line, keep working, and do not try again in that command run.
 - With `board: off` or no `board` key, never touch the board.
 - Draw only when seeing helps more than reading: a rough screen layout, the three loop rings, a first-session timeline, a resource flow (with `economy`), or the difference between two options. No sketch is fine; text-only topics leave the previous sketch or none.

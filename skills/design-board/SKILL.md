@@ -29,7 +29,7 @@ Typing `design-board on` is the user's yes for every change in this step except 
 If the config already has `board: on`, skip the config and change-log lines and the `.gitignore` offer: do steps 2–4 only (refresh the board files and give the path).
 
 1. In the config, set `board: on` (add the key after `platforms:` if it is missing) and add a change-log line with today's date: `YYYY-MM-DD: Board switched on.` Change nothing else in the config. In the reply, show the config line you changed and the log line.
-2. If `.design-board/board.html` is missing, or its version marker (`<!-- design-board vN -->`) is older than the kit's, copy `${CLAUDE_PLUGIN_ROOT}/skills/design-board/board.html` there unchanged: Read it and Write the identical text (no shell `cp`; only Write/Edit on `.design-board/` is pre-approved).
+2. If `.design-board/board.html` is missing, or its version marker (`<!-- design-board vN -->`) is older than the kit's, copy `${CLAUDE_PLUGIN_ROOT}/skills/design-board/board.html` there unchanged: Read that exact path (also for the version marker; no Glob or Grep on the kit folder) and Write the identical text (no shell `cp`; only Write/Edit on `.design-board/` is pre-approved).
 3. Write `.design-board/board-data.js` with the current state (section 5).
 4. Give the full path of `board.html` to open. Say it redraws by itself every few seconds while it is open.
 5. **One-time `.gitignore` offer.** Only at the first switch-on (the change log had no "Board switched on" line before this run), and only if the project's `.gitignore` does not already list `.design-board/`, offer to add this line to `.gitignore`:
