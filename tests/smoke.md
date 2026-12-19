@@ -46,3 +46,16 @@ Check by reading, too: the Indonesian reply in run 5 is in Indonesian.
   - The row counter matched the log's `Statuses: Pending | Accepted | ...` header line. It now counts table rows only.
 - With both fixes, the sync session was continued with the third turn: `design/gdd.md` was written, all 3 folded rows were In GDD, and no Accepted rows were left. After the final-review fixes, the full script was re-run: 42 of 42 checks passed.
 - Run 10 confirmed that pillars are read from the GDD's Draft pillars when there's no `pillars.md`: a ✗ row was logged, and the reply named "Losing is my fault, never the game's".
+
+## Permission spike (0.3.0)
+
+Question: can a skill's `allowed-tools` pre-approve writes to only `.design-board/**`, so the live board updates without a prompt? Tested with a throwaway plugin (one skill that writes `ok` to `.design-board/board-data.js`, then `no` to `notes.txt`), installed with project scope in a fresh git folder, run with `claude -p "/spike:spike" --output-format stream-json --verbose` in default permission mode. Claude Code 2.1.353.
+
+| `allowed-tools` | `.design-board/board-data.js` | `notes.txt` | `permission_denials` |
+|---|---|---|---|
+| `Read, Write(.design-board/**)` | not written | not written | both files |
+| `Read, Write(./.design-board/**)` | not written | not written | both files |
+| `Read, Edit(.design-board/**)` | written | not written | `notes.txt` only |
+| `Read, Write(.design-board/**), Edit(.design-board/**)` | written | not written | `notes.txt` only |
+
+Decision: **SCOPED_OK**, but only through an `Edit` rule. A `Write(...)` rule does not pre-approve anything; `Edit(.design-board/**)` covers the Write tool for that path and nothing else. Every skill uses `allowed-tools: Read, Edit(.design-board/**)` (not `Read, Write(.design-board/**)` as the plan assumed).
