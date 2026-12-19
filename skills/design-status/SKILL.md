@@ -41,7 +41,7 @@ Keep the report to 15 lines or fewer:
 1. **Current stage:** the first stage that is not Done, with its question from the method.
 2. **Gaps:** missing gate items, ranked P1–P3, each with the smallest fix. Three more gaps join this list:
    - **Upgrade gap:** if the config's `kit_version` is below `0.2.0`, or `CLAUDE.md` has no `## Design and code` section that mentions `decisions.md` and the config's change log has no "Design and code section declined" line, add a P1: "build sessions aren't logging decisions", fix: `/game-design-kit:design-init`.
-   - **0.3.0 upgrade gap:** if the config's `kit_version` is below `0.3.0`, add a P3: "platform advice not set up", fix: `/game-design-kit:design-init`. The 0.2.0 P1 rule above stays.
+   - **0.3.0 upgrade gap:** if the config's `kit_version` is below `0.3.0`, add a P3: "platform advice not set up (kit 0.3.0 adds it; this project is on <its kit_version>)", fix: `/game-design-kit:design-init`. The 0.2.0 P1 rule above stays.
    - **Decision log lag:** if the log has Pending or Accepted rows, add one line `Decision log: N Pending, M Accepted not in GDD`, plus `, K pillar warnings` when K Pending rows carry a ✗. Rank it P1 if K is above 0, else P2. Leave it out if there is no log or both counts are 0.
 
    A stage marked Done before the upgrade that fails only a new 0.3.0 gate item (for example, Core loop without a first-session plan) is reported as a P2 gap pointing to `/game-design-kit:design-loop first session`, not as a stage downgrade. Its status changes only if the user approves it (section 5).
