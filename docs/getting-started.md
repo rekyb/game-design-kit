@@ -73,7 +73,7 @@ It re-checks the stage gates against your files, then reports the current stage,
 
 If you said yes to the board, the kit keeps a small local page up to date while you work: what it is doing now, a rough sketch, open options with a recommendation, the stage status and the latest decisions. Open `.design-board/board.html` in your project folder by double-clicking it. It redraws by itself every few seconds. There is no server and nothing to install.
 
-Switch it on or off any time with `/game-design-kit:design-board on` or `off`. Switching it on offers once to add `.design-board/` to your `.gitignore`. The kit's skills are allowed to edit the files in `.design-board/` without asking each time; any other write still needs your approval.
+Switch it on or off any time with `/game-design-kit:design-board on` or `off`. Switching it on offers once to add `.design-board/` to your `.gitignore`. While a kit command runs, the kit's skills may edit the files in `.design-board/` without asking. In later replies of the same conversation, Claude Code may ask before each board update unless you have an allow rule: `design-init` and `design-board on` offer to add one, or add `Edit(.design-board/**)` to the `permissions.allow` list in `.claude/settings.local.json` yourself. Without it, follow-up replies may ask before updating the board. Any other write still needs your approval.
 
 ## What to expect from a session
 

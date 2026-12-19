@@ -37,7 +37,7 @@ The script copies `examples/lantern-keeper` (and an empty folder) into the scrat
 | 17 | `design-mechanic ...` in a copy with `board: on`, edits allowed | `board-data.js` written; only `.design-board/` changed |
 | 18 | `design-status` in a copy with `board: on`, default permission mode | reply suggests `design-pillars`; `board.html` identical to the kit's and no Bash call; `board-data.js` written (the skills' `Edit(.design-board/**)` rule pre-approves it); only `.design-board/` changed |
 | 19 | `design-board off` continued in the run 16 copy, bypass mode | config has `board: off`; board files still exist; only the config and `.design-board/` changed |
-| 20 | a follow-up turn (`claude -c -p`, asks about the Core loop stage) in the run 18 copy, default permission mode | `board-data.js` changed versus after the first turn; `"permission_denials":[]` in the transcript |
+| 20 | a follow-up turn (`claude -c -p`, asks about the Core loop stage) in the run 18 copy with the allow rule `Edit(.design-board/**)` in `.claude/settings.local.json`, default permission mode | `board-data.js` changed versus after the first turn; `"permission_denials":[]` in the transcript |
 
 Check by reading, too: the Indonesian reply in run 5 is in Indonesian.
 

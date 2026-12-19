@@ -24,9 +24,9 @@ Say whether the board is on (`board: on` in the config; a missing key means off)
 
 ## 3. `on`
 
-Typing `design-board on` is the user's yes for every change in this step except the `.gitignore` line, which needs its own yes: no second approval turn for the rest.
+Typing `design-board on` is the user's yes for every change in this step except the `.gitignore` line and the allow rule, which each need their own yes: no second approval turn for the rest.
 
-If the config already has `board: on`, skip the config and change-log lines: do steps 2–5 (refresh the board files, give the path, and make the `.gitignore` offer if it is still due).
+If the config already has `board: on`, skip the config and change-log lines: do steps 2–6 (refresh the board files, give the path, and make the `.gitignore` and allow-rule offers if still due).
 
 1. In the config, set `board: on` (add the key after `platforms:` if it is missing, or after `strictness:` if there is no `platforms:` line) and add a change-log line with today's date: `YYYY-MM-DD: Board switched on.` Change nothing else in the config. In the reply, show the config line you changed and the log line.
 2. If `.design-board/board.html` is missing, or its version marker (`<!-- design-board vN -->`) is older than the kit's, copy `${CLAUDE_PLUGIN_ROOT}/skills/design-board/board.html` there unchanged: Read that exact path (also for the version marker; no Glob or Grep on the kit folder) and Write the identical text (no shell `cp`; only Write/Edit on `.design-board/` is pre-approved).
